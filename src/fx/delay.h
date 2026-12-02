@@ -12,7 +12,7 @@
 #define DX_DELAY_PINGPONG   1
 #define DX_DELAY_DUB        2
 
-#define DX_DELAY_MAX_LEN    22050  /* 0.5s at 44100 Hz */
+#define DX_DELAY_MAX_LEN    11025  /* 0.25s at 44100 Hz — fits SRAM */
 
 typedef struct {
     uint8_t  type;

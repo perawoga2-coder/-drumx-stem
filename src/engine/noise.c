@@ -50,7 +50,7 @@ static inline int32_t metallic_source(uint32_t phase)
 }
 
 /* ── Comb filter (metallic resonance) ────────────── */
-#define COMB_MAX_DELAY 128
+#define COMB_MAX_DELAY 64
 static int16_t comb_buf[COMB_MAX_DELAY];
 static int comb_pos = 0;
 

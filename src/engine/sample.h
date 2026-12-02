@@ -8,8 +8,8 @@
 
 #include "engine.h"
 
-#define DX_SAMPLE_SLOTS     16
-#define DX_SAMPLE_MAX_LEN   8192  /* max samples per slot (mono 16-bit) */
+#define DX_SAMPLE_SLOTS     8
+#define DX_SAMPLE_MAX_LEN   2048  /* max samples per slot — fits SRAM */
 
 /* Sample bank */
 typedef struct {

@@ -9,15 +9,15 @@
 #include "reverb.h"
 #include <string.h>
 
-/* ── Comb filter delays (in samples, prime-ish) ──── */
-#define COMB1_LEN   1117
-#define COMB2_LEN   1277
-#define COMB3_LEN   1427
-#define COMB4_LEN   1583
+/* ── Comb filter delays (reduced to fit SRAM) ──────── */
+#define COMB1_LEN   557
+#define COMB2_LEN   631
+#define COMB3_LEN   709
+#define COMB4_LEN   797
 
 /* ── Allpass delays ──────────────────────────────── */
-#define AP1_LEN     337
-#define AP2_LEN     571
+#define AP1_LEN     167
+#define AP2_LEN     283
 
 /* ── Buffers ─────────────────────────────────────── */
 static int16_t comb1_buf[COMB1_LEN], comb2_buf[COMB2_LEN];
