@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
 # Copyright (C) 2026 Maker Hip
-"""STACK's built-in sounds: app/sounds_data.h and app/SOUNDS.md from tools/sounds.json and the audio it names.
+"""Built-in sounds from a list (STACK's tools/sounds.json; here tools/stem_sounds.json, then tools/compose_sounds.py):
+a sound header and its SOUNDS.md, from the list and the audio it names.
 
-    tools/make_sounds.py tools/sounds.json app/sounds_data.h app/SOUNDS.md [--wav DIR]
+    tools/make_sounds.py tools/stem_sounds.json OUT_HEADER OUT_MD [--wav DIR]
 
 Every source is audio only (no preset data, no code of another firmware). The audio is not in the repository:
 sounds.json's "roots" names each group's folder under $STACK_SOURCES (default: sources/), "origin" says what the

@@ -24,7 +24,7 @@ KEEP = ["PSY KICK", "PSY PUNCH", "KICK 909", "HARD KICK", "SUB KICK",
 # the order on the PRESET knob: like sounds side by side (kicks, snares and claps, hats and cymbals, toms, percussion, ...)
 ORDER = ["PSY KICK", "PSY KICK 2", "PSY PUNCH", "DARK KICK", "KICK 909", "TECH KICK", "RUMBLE KICK", "HARD KICK",
          "DIST KICK", "SUB KICK",
-         "PSY SNARE", "SNARE 909", "TECH CLAP", "CLAP 909", "CLAP LONG", "HARD CLAP",
+         "PSY SNARE", "PSY SNARE 2", "SNARE 909", "TECH SNARE", "HARD SNARE", "AMB SNARE", "TECH CLAP", "CLAP 909", "CLAP LONG", "HARD CLAP",
          "PSY HAT", "TECH HAT", "PSY OPEN 2", "OPEN HAT", "RIDE 909", "LONG RIDE", "CRASH 909",
          "TOM LOW", "TOM MID", "TOM HIGH",
          "METAL HIT", "INDUS PERC", "NOISE HIT", "CLAVES", "BLOCK HI", "SHAKER", "WATER DROP", "CHIME",

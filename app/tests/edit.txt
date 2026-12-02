@@ -6,7 +6,7 @@ wait 2200
 turn ALGO 4
 wait 40
 expect track 5
-expect sound 49
+expect sound 53
 # --- a held key holds on (4.03): the piano is a second long; held 3 s it still sounds (a short loop late in it);
 # let go, its tail plays out and it ends
 wav edit_sustain_piano.wav
@@ -281,7 +281,7 @@ wavstop
 turn K4 90
 turn K3 -2
 wait 40
-# --- a single cycle (GLASS HG) from START 50: it sounds (its cycle from half way)
+# --- (STACK tested a single cycle here; Drum X and Drumx stem have none: EDIT left, nothing clips)
 tap EDIT
 wait 40
 tap EDIT

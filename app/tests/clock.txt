@@ -624,7 +624,7 @@ turn ALGO 4
 wait 40
 turn PRESET -6
 wait 60
-expect sound 43
+expect sound 47
 tap SEQ
 wait 40
 clock 48 20

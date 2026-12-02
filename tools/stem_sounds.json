@@ -84,6 +84,42 @@
   },
   {
    "cat": "DRUMS",
+   "name": "PSY SNARE 2",
+   "from": "stem",
+   "file": "psy_snare2.wav",
+   "rate": 22050,
+   "secs": 0.18,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "TECH SNARE",
+   "from": "stem",
+   "file": "tech_snare.wav",
+   "rate": 22050,
+   "secs": 0.35,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "HARD SNARE",
+   "from": "stem",
+   "file": "hard_snare.wav",
+   "rate": 22050,
+   "secs": 0.3,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "AMB SNARE",
+   "from": "stem",
+   "file": "amb_snare.wav",
+   "rate": 22050,
+   "secs": 0.9,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
    "name": "PSY HAT",
    "from": "stem",
    "file": "psy_hat.wav",

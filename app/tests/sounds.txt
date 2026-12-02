@@ -401,30 +401,58 @@ key w4 down 100
 wait 450
 key w4 up
 wait 350
+turn PRESET 1
+wait 30
+expect sound 57
+key w4 down 100
+wait 450
+key w4 up
+wait 350
+turn PRESET 1
+wait 30
+expect sound 58
+key w4 down 100
+wait 450
+key w4 up
+wait 350
+turn PRESET 1
+wait 30
+expect sound 59
+key w4 down 100
+wait 450
+key w4 up
+wait 350
+turn PRESET 1
+wait 30
+expect sound 60
+key w4 down 100
+wait 450
+key w4 up
+wait 350
 wavstop
 expect lim_clips 0
 shot last_sound.png
 # --- the low end (the band under ~150 Hz, dBFS, as every sound is at the same loudness): a kick and a bass have it, a
-# hat, a cymbal and the small percussion have none (Drumx stem 0.10: its own list)
+# hat, a cymbal and the small percussion have none (Drumx stem: its own list; the numbers are looked up by name)
 expect snd_lo1 >-34
 expect snd_lo6 >-34
 expect snd_lo9 >-32
 expect snd_lo10 >-32
-expect snd_lo35 >-30
-expect snd_lo36 >-30
-expect snd_lo37 >-30
-expect snd_lo38 >-34
-expect snd_lo39 >-45
-expect snd_lo40 >-35
-expect snd_lo47 >-32
+expect snd_lo39 >-30
+expect snd_lo40 >-30
+expect snd_lo41 >-30
+expect snd_lo42 >-34
+expect snd_lo43 >-45
+expect snd_lo44 >-35
+expect snd_lo51 >-32
 # the fat basses and the held sub carry the most under 150 Hz
-expect snd_lo42 >-22
-expect snd_lo43 >-22
-expect snd_lo44 >-22
+expect snd_lo46 >-22
+expect snd_lo47 >-22
 expect snd_lo48 >-22
-expect snd_lo17 <-50
-expect snd_lo20 <-50
-expect snd_lo23 <-50
-expect snd_lo30 <-50
-expect snd_lo32 <-50
-expect snd_lo54 <-50
+expect snd_lo52 >-22
+expect snd_lo21 <-50
+expect snd_lo24 <-50
+expect snd_lo27 <-50
+expect snd_lo34 <-50
+expect snd_lo36 <-50
+expect snd_lo58 <-50

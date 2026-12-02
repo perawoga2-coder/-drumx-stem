@@ -23,9 +23,9 @@ expect loop_trk 8
 turn ALGO 7
 wait 60
 expect track 8
-turn PRESET 17
+turn PRESET 21
 wait 60
-expect trk8 17
+expect trk8 21
 tap SEQ
 wait 40
 key w2 down 100
@@ -38,9 +38,9 @@ wait 40
 turn ALGO -1
 wait 60
 expect track 7
-turn PRESET 17
+turn PRESET 21
 wait 60
-expect trk7 17
+expect trk7 21
 tap SEQ
 wait 40
 key w6 down 100
@@ -53,7 +53,7 @@ wait 40
 turn ALGO -2
 wait 60
 expect track 5
-expect sound 49
+expect sound 53
 # --- REC with the transport stopped (the FM-1 leads): the take starts at the press, and the transport with it
 # (bar 1 is the press, Start goes out); the first layer is track 8's
 expect sounded7 >-1
@@ -87,8 +87,8 @@ expect loop_trk 7
 expect sounded8 0
 expect sounded7 1
 shot looper_moved_t7.png
-expect trk8 17
-expect trk7 17
+expect trk8 21
+expect trk7 21
 expect track 5
 wait 2000
 expect sounded8 1
@@ -139,8 +139,8 @@ wait 200
 expect loop_has 0
 expect loop_own 0
 expect loop_trk 8
-expect trk7 17
-expect trk8 17
+expect trk7 21
+expect trk8 21
 expect sounded7 >-1
 expect sounded8 >-1
 wait 2000
@@ -253,7 +253,7 @@ key 7 up
 wait 20
 turn PRESET 3
 wait 60
-expect trk7 17
+expect trk7 21
 tap SEQ
 wait 60
 expect page 0
@@ -413,8 +413,8 @@ expect loop_has 0
 expect loop_layers 0
 expect loop_own 0
 expect octave 0
-expect trk8 17
-expect trk7 17
+expect trk8 21
+expect trk7 21
 wavstop
 turn ALGO 3
 wait 60
@@ -630,7 +630,7 @@ expect clk_bpm10 1200
 # --- no seams: a note held right across a take's two ends and the loop's point (the organ)
 turn PRESET -6
 wait 60
-expect sound 43
+expect sound 47
 wav looper_seam.wav
 key 7 down 100
 wait 600
@@ -831,7 +831,7 @@ wait 40
 turn ALGO 3
 wait 40
 expect track 4
-expect sound 48
+expect sound 52
 tap OCT-
 wait 40
 tap REC
@@ -999,7 +999,7 @@ wait 60
 expect track 5
 turn PRESET -7
 wait 60
-expect sound 42
+expect sound 46
 press REC
 wait 30
 release REC

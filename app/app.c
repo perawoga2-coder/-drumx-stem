@@ -91,7 +91,7 @@ static void int_text(int32_t v, char *b)     /* signed, no padding */
     *b = 0;
 }
 
-static void list_name(uint32_t i, char *b)   /* "EMPTY", "KICK ROCK", "MY 1 SPOONS", "MY 2 (EMPTY)", "MY 2 (IN MY 1)" */
+static void list_name(uint32_t i, char *b)   /* "EMPTY", "PSY KICK", "MY 1 SPOONS", "MY 2 (EMPTY)", "MY 2 (IN MY 1)" */
 {
     const sound_t *s = list_sound(i);
     char n[4];

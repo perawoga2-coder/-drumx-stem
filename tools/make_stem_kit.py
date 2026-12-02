@@ -79,11 +79,31 @@ def psy_snare():
     return norm(drive(0.35 * tone + 0.9 * nz, 2.0))
 
 
+def snare2(secs, tone_hz, tone_dec, lo, hi, nz_dec, mix, seed, drv, tail=0.0, tail_dec=0.6, attack=0.0005, top=None):
+    """a snare: a falling tone (the skin) and a band of noise (the wires), driven; tail: a dark noise wash after it (a
+    room), for the ambient one; top: a low-pass on the whole"""
+    t = t_axis(secs)
+    tone = (sweep(t, tone_hz * 1.5, tone_hz, 0.010) + 0.4 * np.sin(2 * np.pi * tone_hz * 1.85 * t)) * env(t, tone_dec, attack)
+    nz = drive(bp(noise(len(t), rng(seed)), lo, hi), 2.0) * env(t, nz_dec, attack)
+    x = tone * (1.0 - mix) + nz * mix * 1.8
+    if tail:
+        x = x + tail * lp(bp(noise(len(t), rng(seed + 1)), 600, 5000), 3500) * env(t, tail_dec, 0.02)
+    x = drive(x, drv)
+    if top:
+        x = lp(x, top)
+    return norm(x)
+
+
 def claps():
     return {
         "tech_clap": dense_clap(0.40, 0.18, 1, 1.8),
         "hard_clap": dense_clap(0.40, 0.16, 2, 5.0, (0.0, 0.008, 0.017, 0.027)),
         "psy_snare": psy_snare(),
+        # 0.13: four more snares (the owner's): short and tight; thick; distorted; soft with a long room
+        "psy_snare2": snare2(0.18, 240, 0.045, 2500, 10000, 0.09, 0.70, 5, 2.0),
+        "tech_snare": snare2(0.35, 190, 0.11, 1500, 8000, 0.20, 0.60, 7, 1.8),
+        "hard_snare": snare2(0.30, 200, 0.09, 1200, 9000, 0.18, 0.65, 9, 6.0, top=6500),
+        "amb_snare": snare2(0.90, 180, 0.12, 1200, 6000, 0.30, 0.55, 11, 1.2, tail=0.5, tail_dec=0.8, attack=0.003),
     }
 
 
@@ -188,11 +208,14 @@ C4 = 261.626
 
 
 def space_bell(secs=1.0):
-    """an FM bell for the ambient: a carrier at the note, a modulator at 3.5 times, the index falls"""
+    """a soft, clean bell for the ambient (0.13: the owner found the FM bell too harsh): sines at the note and a few
+    partials, the upper ones dying first, a gentle FM touch at a whole ratio (2) so nothing rasps, a soft attack"""
     t = t_axis(secs)
-    idx = 4.0 * np.exp(-t / 0.25) + 0.4
-    x = np.sin(2 * np.pi * C4 * t + idx * np.sin(2 * np.pi * C4 * 3.5 * t))
-    return norm(x * env(t, 2.4, 0.002))       # it rings on past its second: a held key keeps it (the EDIT page's loop)
+    parts = [(1.0, 1.0, 2.4), (2.0, 0.35, 1.2), (3.0, 0.12, 0.6), (4.07, 0.05, 0.35)]   # (ratio, level, decay s)
+    x = np.zeros(len(t))
+    for r, a, d in parts:
+        x += a * np.sin(2 * np.pi * C4 * r * t + 0.3 * np.exp(-t / 0.15) * np.sin(2 * np.pi * C4 * 2.0 * t)) * env(t, d, 0.004)
+    return norm(x)                            # it rings on past its second: a held key keeps it (the EDIT page's loop)
 
 
 def stab(secs=0.40):

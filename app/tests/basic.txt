@@ -6,7 +6,7 @@ wait 600
 shot title.png
 expect track 1
 expect sound 1
-expect nlist 60
+expect nlist 64
 # power on, press a key, hear track 1 at once (a drum: every key the same hit)
 wav t1_kick.wav
 key 7 down 100
@@ -31,7 +31,7 @@ expect sound 0
 turn ALGO -3
 wait 30
 expect track 5
-# track 5 (PIANO): the keys play notes; held, then let go
+# track 5 (SPACE BELL): the keys play notes; held, then let go
 wav t5_piano.wav
 key 7 down 100
 wait 300
@@ -53,7 +53,7 @@ wait 40
 turn PRESET 7
 wait 40
 shot sound_change.png
-expect sound 45
+expect sound 49
 # (4.07: the header says where the turn is now: the group and the place, and the sound)
 expect msg_BASS_11/14_GROWL_BASS 1
 expect pitch 5
@@ -62,31 +62,31 @@ leds
 # (up to 4.03 REC was pressed here, stopped, and did nothing; since 4.04 it starts the transport and a take: looper.txt)
 wait 80
 wait 40
-expect sound 45
+expect sound 49
 expect loop_own 0
 turn PRESET 4
 wait 60
-expect sound 49
+expect sound 53
 turn K1 -5
 turn K4 10
 wait 30
 # the list stops at its ends
 turn PRESET 10
 wait 40
-expect sound 59
+expect sound 63
 turn PRESET 1
 wait 40
-expect sound 59
-turn PRESET -59
+expect sound 63
+turn PRESET -63
 wait 40
 expect sound 0
 turn PRESET -1
 wait 40
 expect sound 0
 wait 1700
-turn PRESET 49
+turn PRESET 53
 wait 40
-expect sound 49
+expect sound 53
 expect cat 2
 # FILTER: off in the middle (seven detents), then low-pass left, high-pass right
 turn K2 3

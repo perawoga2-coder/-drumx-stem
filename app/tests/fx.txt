@@ -5,7 +5,7 @@ wait 2200
 turn ALGO 4
 wait 30
 expect track 5
-expect sound 49
+expect sound 53
 # FX opens the page and goes back; SEQ from it goes to the steps
 tap FX
 wait 60
@@ -105,7 +105,7 @@ key 14 up
 wait 120
 wait 2500
 wavstop
-# every effect at both ends: three notes of the PIANO, then its tail. Nothing clips; the limiter holds it
+# every effect at both ends: three notes of the bell (track 5's SPACE BELL), then its tail. Nothing clips; the limiter holds it
 turn K1 1
 wait 40
 expect fxa 1
@@ -625,7 +625,7 @@ expect fxak 0
 # the tape stopped by hand while a note sounds: the knob turned to the far left in steps
 turn PRESET -6
 wait 60
-expect sound 43
+expect sound 47
 wav fx_tape_stop_by_hand.wav
 key 7 down 100
 wait 500
@@ -645,7 +645,7 @@ wavstop
 expect fxak -53
 turn PRESET 6
 wait 60
-expect sound 49
+expect sound 53
 # and with the tape stopped a key gives nothing
 wav fx_tape_stopped.wav
 peakreset
@@ -663,9 +663,9 @@ turn ALGO 8
 wait 40
 expect track 8
 expect sound 0
-turn PRESET 48
+turn PRESET 52
 wait 60
-expect sound 48
+expect sound 52
 expect page 2
 tap FX
 wait 40
@@ -765,7 +765,7 @@ turn K2 -6 20
 turn K3 16 20
 turn PRESET -31
 wait 60
-expect sound 17
+expect sound 21
 peakreset
 key w0 down 100
 wait 300
@@ -787,7 +787,7 @@ turn K4 15 20
 turn PRESET 31
 wait 1000
 expect eq4 0
-expect sound 48
+expect sound 52
 expect eq_runs >-1
 peakreset
 key w0 down 100

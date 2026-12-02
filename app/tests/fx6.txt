@@ -1,7 +1,7 @@
 # Drum X in the host simulator: the six effects on the track: DJ FILTER, SQUASH, PUNCH, PHASER, SUB BOOST, RING MOD.
 # Three notes of the bell on track 5 (Drumx stem: SPACE BELL; Drum X had the PIANO) through each, at both ends of the knob:
-# the highest sample out (0.1 % of full scale) says what it did (a baseline of about 11 %; the PIANO's was 19 %, the bounds
-# are scaled to it); nothing clips.
+# the highest sample out (0.1 % of full scale) says what it did (a baseline of about 17 %, as the PIANO's 19 %: Drum X's
+# bounds; DJ FILTER left lets more of the bell's clean low tone through: under 140); nothing clips.
 #   app/build/host/drumx_host app/tests/fx6.txt app/build/host
 master 4096
 wait 2200
@@ -25,7 +25,7 @@ key 14 down 100
 wait 380
 key 14 up
 wait 400
-expect lim_peak >90
+expect lim_peak >150
 expect lim_peak <250
 # the list: OFF .. RING MOD, the end of it
 turn K1 30
@@ -55,7 +55,7 @@ wait 380
 key 14 up
 wait 400
 expect lim_clips 0
-expect lim_peak <50
+expect lim_peak <140
 turn K2 106
 wait 60
 turn K2 106
@@ -75,7 +75,7 @@ wait 380
 key 14 up
 wait 400
 expect lim_clips 0
-expect lim_peak <65
+expect lim_peak <30
 turn K2 -106
 wait 60
 turn K1 -30
@@ -100,7 +100,7 @@ wait 380
 key 14 up
 wait 400
 expect lim_clips 0
-expect lim_peak >60
+expect lim_peak >100
 expect lim_peak <200
 turn K2 106
 wait 60
@@ -121,7 +121,7 @@ wait 380
 key 14 up
 wait 400
 expect lim_clips 0
-expect lim_peak >60
+expect lim_peak >100
 expect lim_peak <200
 turn K2 -106
 wait 60
@@ -147,7 +147,7 @@ wait 380
 key 14 up
 wait 400
 expect lim_clips 0
-expect lim_peak >40
+expect lim_peak >60
 expect lim_peak <190
 turn K2 106
 wait 60
@@ -168,7 +168,7 @@ wait 380
 key 14 up
 wait 400
 expect lim_clips 0
-expect lim_peak >180
+expect lim_peak >300
 expect lim_peak <800
 turn K2 -106
 wait 60
@@ -194,7 +194,7 @@ wait 380
 key 14 up
 wait 400
 expect lim_clips 0
-expect lim_peak >70
+expect lim_peak >120
 expect lim_peak <260
 turn K2 106
 wait 60
@@ -215,7 +215,7 @@ wait 380
 key 14 up
 wait 400
 expect lim_clips 0
-expect lim_peak >70
+expect lim_peak >120
 expect lim_peak <260
 turn K2 -106
 wait 60
@@ -241,7 +241,7 @@ wait 380
 key 14 up
 wait 400
 expect lim_clips 0
-expect lim_peak >70
+expect lim_peak >120
 expect lim_peak <300
 turn K2 106
 wait 60
@@ -262,7 +262,7 @@ wait 380
 key 14 up
 wait 400
 expect lim_clips 0
-expect lim_peak >70
+expect lim_peak >120
 expect lim_peak <300
 turn K2 -106
 wait 60
@@ -288,7 +288,7 @@ wait 380
 key 14 up
 wait 400
 expect lim_clips 0
-expect lim_peak >70
+expect lim_peak >120
 expect lim_peak <400
 turn K2 106
 wait 60
@@ -309,7 +309,7 @@ wait 380
 key 14 up
 wait 400
 expect lim_clips 0
-expect lim_peak >70
+expect lim_peak >120
 expect lim_peak <400
 turn K2 -106
 wait 60

@@ -40,40 +40,40 @@ wait 40
 expect city_grp 3
 turn ALGO 1
 wait 40
-# (track 5 starts on the PIANO, KEYS: MELODY; track 6 on SQR BASS in Drum X: the BASS lamp, as track 4)
+# (track 5 starts on SPACE BELL, KEYS: MELODY; track 6 on SQR BASS: the BASS lamp, as track 4)
 # track 7, EMPTY: none. Then down the list: a tom with the kick, a clap and a rim with the snare, an open hat, a crash
 # and a ride with the hi-hat, a cowbell and a hand drum with SOUND
 expect city_grp -1
-turn PRESET 25
+turn PRESET 29
 wait 60
-expect sound 25
+expect sound 29
 expect city_grp 0
 turn PRESET -3
 wait 40
-expect sound 22
+expect sound 26
 expect city_grp 2
 turn PRESET -6
 wait 40
-expect sound 16
+expect sound 20
 expect city_grp 1
 turn PRESET 11
 wait 40
-expect sound 27
+expect sound 31
 expect city_grp 5
-turn PRESET -16
+turn PRESET -20
 wait 40
 expect city_grp 1
-turn PRESET 17
+turn PRESET 21
 wait 40
-expect sound 28
+expect sound 32
 expect city_grp 5
 turn PRESET -8
 wait 60
-expect sound 20
+expect sound 24
 expect city_grp 2
-# Drum X's own drums by their names: a kick with the kick, a snare, a finger snap and the clap with the snare, a
-# cymbal (SPLASH) with the hi-hat, the claves (CLA, but not a CLAP) with SOUND
-turn PRESET -19
+# the drums by their names (Drumx stem's list): a kick with the kick, a snare and a clap with the snare, a cymbal
+# (CRASH 909) with the hi-hat, the claves (CLA, but not a CLAP) with SOUND
+turn PRESET -23
 wait 80
 expect sound 1
 expect city_grp 0
@@ -81,32 +81,32 @@ turn PRESET 10
 wait 60
 expect sound 11
 expect city_grp 1
-turn PRESET 12
+turn PRESET 16
 wait 60
-expect sound 23
+expect sound 27
 expect city_grp 2
 turn PRESET 7
 wait 60
-expect sound 30
+expect sound 34
 expect city_grp 5
-turn PRESET -19
+turn PRESET -17
 wait 60
-expect sound 11
+expect sound 17
 expect city_grp 1
-# the PIANO (KEYS) is MELODY; the bass list is BASS; a hand drum is SOUND (0.07: the single cycles are gone)
-turn PRESET 38
+# the bell (KEYS) is MELODY; the bass list is BASS; a percussion hit is SOUND
+turn PRESET 36
 wait 80
-expect sound 49
+expect sound 53
 expect city_grp 4
 turn PRESET -8
 wait 60
-expect sound 41
+expect sound 45
 expect city_grp 3
 turn PRESET -13
 wait 60
-expect sound 28
+expect sound 32
 expect city_grp 5
-turn PRESET -28
+turn PRESET -32
 wait 120
 expect sound 0
 expect city_grp -1

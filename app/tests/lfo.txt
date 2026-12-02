@@ -8,7 +8,7 @@ wait 40
 turn PRESET -6
 wait 60
 expect track 5
-expect sound 43
+expect sound 47
 # LFO: its page and back, as FX and ENV
 expect page 0
 tap LFO
