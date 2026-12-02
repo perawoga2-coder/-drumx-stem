@@ -5,15 +5,20 @@
 
 #include "engine.h"
 #include "analog.h"
+#include "fm_drum.h"
+#include "noise.h"
+#include "physical.h"
+#include "sample.h"
+#include "texture.h"
 
-/* ── Engine registry ─────────────────────────────── */
+/* ── Engine registry — all 6 engines ─────────────── */
 const engine_t *dx_engines[DX_NUM_ENGINES] = {
-    &engine_analog,     /* 0: ANALOG */
-    NULL,               /* 1: FM       (TODO) */
-    NULL,               /* 2: NOISE    (TODO) */
-    NULL,               /* 3: PHYSICAL (TODO) */
-    NULL,               /* 4: SAMPLE   (TODO) */
-    NULL,               /* 5: TEXTURE  (TODO) */
+    &engine_analog,     /* 0: ANALOG   — 808/909 style */
+    &engine_fm_drum,    /* 1: FM       — DX/Machinedrum EFM */
+    &engine_noise,      /* 2: NOISE    — metallic hats/cymbals */
+    &engine_physical,   /* 3: PHYSICAL — modal percussion */
+    &engine_sample,     /* 4: SAMPLE   — CC0 WAV player */
+    &engine_texture,    /* 5: TEXTURE  — ambient/drone */
 };
 
 /* ── Voice pool — one voice per track ────────────── */
