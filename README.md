@@ -1,4 +1,4 @@
-# DRUM X STEM
+# Drumx stem
 
 Custom drum machine firmware for the M-VAVE FM-1.  
 Built on STACK architecture. Written fresh — MPL-2.0.
