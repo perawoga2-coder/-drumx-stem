@@ -2,6 +2,9 @@
 > อ่านก่อนเริ่มงานทุกครั้ง อัปเดตท้ายทุกรอบ
 
 ## รุ่นล่าสุด
+- **0.11-beta: ชื่อของ Drumx stem เอง แยกจาก Drum X ชัดเจน (3 ธ.ค., เจ้าของสั่ง)**: ชื่อ build `drumx-stem` (ไฟล์ `drumx-stem-X.Y.fwsc`, ตัวจำลอง `drumx-stem_host`, หน้าติดตั้งขึ้นชื่อนี้), ชื่อเครื่องบน USB "DRUMX STEM FM-1", id ใน firmware.json `drumx-stem`, ชื่อ workflow "Drumx stem firmware"; เสียงและการใช้งานไม่เปลี่ยน
+  - ตรวจแล้ว: 27 ชุดผ่าน + mirror_check ไม่มี FAIL; WAV ตรง 0.10 ทุกไฟล์ (94/94); dump.txt สร้างใหม่ (เลขรุ่น)
+  - GitHub Pages: เจ้าของเปิดแล้ว + อนุญาตสาขา ccr-drumx-stem ใน environment github-pages (main ยังอยู่ในรายการ)
 - **0.10-beta: Drumx stem รอบ 2 — เสียงตามโจทย์ psytrance / hard psychedelic ambient / techno / hard techno (3 ธ.ค.)** สาขา ccr-drumx-stem
   - เจ้าของสั่ง: เอาเสียงของ Drum X เฉพาะกลองสังเคราะห์และเสียงที่เข้ากับแนวนี้ (1), ฟีเจอร์ของ Drum X เอาทั้งหมด (2), เสียงที่เบาไป/ใช้งานยากให้ลบทิ้ง; ตอบ "Ok" กับแผน (ข้อที่ไม่ได้ตอบ Claude ใช้ตัวเลือก ก: ตัวช่วยไฮแฮต 4 สไตล์, TECHNO 130 / HARD TECHNO 150)
   - **56 เสียง** (DRUMS 34, BASS 14, KEYS 2, PAD 3, FX 3) เรียงตามชนิดบนปุ่ม PRESET (kick → snare/clap → hat/cymbal → tom → perc → bass → keys → pad → fx)

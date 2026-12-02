@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Drum X's build for The Firmware Hub's shared workflow (zvenson/fm1-build), as STACK's: run in the repository's root.
-#   ./build.sh --release X.Y[-suffix]      -> app/build/drumx-X.Y[-suffix].fwsc
+#   ./build.sh --release X.Y[-suffix]      -> app/build/drumx-stem-X.Y[-suffix].fwsc
 # The workflow provides $JIELI_TOOLCHAIN and the AC79 SDK (~/fw-AC79_AIoT_SDK). fm1-base comes at the pinned commits
 # in BASE_COMMITS.txt, unchanged.
 set -euo pipefail

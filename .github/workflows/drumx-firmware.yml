@@ -1,4 +1,4 @@
-name: Drum X firmware
+name: Drumx stem firmware
 
 # Builds the Drum X .fwsc on GitHub (the JieLi toolchain downloads only work here, not in the working session).
 # fm1-base is fetched at the pinned commit in BASE_COMMITS.txt (line 1), with its felucca-bsp submodule (line 2).
@@ -42,7 +42,7 @@ jobs:
           base/.venv/bin/python base/tools/build.py app --host
           for f in app/tests/*.txt; do
             echo "== $f"
-            app/build/host/drumx_host "$f" app/build/host
+            app/build/host/drumx-stem_host "$f" app/build/host
           done
           python3 tools/mirror_check.py app/build/host      # FM Monitor: the stream decoded as the app does, against the simulator's screen
 
@@ -58,7 +58,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: drumx-${{ steps.b.outputs.ver }}
+          name: drumx-stem-${{ steps.b.outputs.ver }}
           path: |
             app/build/*.fwsc
             app/build/firmware.json
@@ -69,12 +69,12 @@ jobs:
       - name: Web emulator and installer site
         run: |
           base/.venv/bin/python base/tools/build.py app --web
-          base/.venv/bin/python base/tools/make_site.py app "app/build/drumx-${{ steps.b.outputs.ver }}.fwsc" "${{ steps.b.outputs.ver }}" site
+          base/.venv/bin/python base/tools/make_site.py app "app/build/drumx-stem-${{ steps.b.outputs.ver }}.fwsc" "${{ steps.b.outputs.ver }}" site
           ls site site/emu | head -40
 
       - uses: actions/upload-artifact@v4
         with:
-          name: drumx-site-${{ steps.b.outputs.ver }}
+          name: drumx-stem-site-${{ steps.b.outputs.ver }}
           path: site
 
       - uses: actions/configure-pages@v5

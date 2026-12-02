@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: MPL-2.0
 # STACK's build settings (base/tools/build.py)
-name = "drumx"                 # the build's files: stack.fwsc, stack-X.Y.Z.fwsc, stack_host
+name = "drumx-stem"            # the build's files: drumx-stem.fwsc, drumx-stem-X.Y.Z.fwsc, drumx-stem_host (0.11: its own name, not Drum X's)
 id_prefix = "FM-1_36"               # Drumx stem: its own firmware (owner 3 Dec, 2b). PROVISIONAL (not yet checked against the known FM-1 identities); never FM-1_34 (STACK) or FM-1_35 (Drum X)
 usb_manufacturer = "Maker Hip"
-usb_product = "DRUM X FM-1"
+usb_product = "DRUMX STEM FM-1"
 o2 = []
 gen = ["../tools/gen_version.py {gen}/stack_version.h"]   # the version, from stack/VERSION (app.h)
 words = "words.tsv"
