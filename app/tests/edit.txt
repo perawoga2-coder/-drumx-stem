@@ -6,7 +6,7 @@ wait 2200
 turn ALGO 4
 wait 40
 expect track 5
-expect sound 83
+expect sound 49
 # --- a held key holds on (4.03): the piano is a second long; held 3 s it still sounds (a short loop late in it);
 # let go, its tail plays out and it ends
 wav edit_sustain_piano.wav

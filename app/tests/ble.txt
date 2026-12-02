@@ -23,7 +23,7 @@ midi BLE 90 3C 64
 wait 50
 expect voices 1
 midi BLE 80 3C 00
-wait 400
+wait 600
 midi USB 90 3C 64
 wait 50
 expect voices 1

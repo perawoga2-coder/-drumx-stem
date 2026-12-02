@@ -5,7 +5,7 @@ wait 2200
 turn ALGO 4
 wait 30
 expect track 5
-expect sound 83
+expect sound 49
 # FX opens the page and goes back; SEQ from it goes to the steps
 tap FX
 wait 60
@@ -623,9 +623,9 @@ turn K2 53
 wait 1500
 expect fxak 0
 # the tape stopped by hand while a note sounds: the knob turned to the far left in steps
-turn PRESET -14
+turn PRESET -6
 wait 60
-expect sound 69
+expect sound 43
 wav fx_tape_stop_by_hand.wav
 key 7 down 100
 wait 500
@@ -643,9 +643,9 @@ key 7 up
 wait 300
 wavstop
 expect fxak -53
-turn PRESET 14
+turn PRESET 6
 wait 60
-expect sound 83
+expect sound 49
 # and with the tape stopped a key gives nothing
 wav fx_tape_stopped.wav
 peakreset
@@ -658,14 +658,14 @@ expect peak_db_max -40
 turn K2 53
 wait 800
 # --- 4.06: FX page 2, the EQ. FX once: page 1 (the effects, open here); again: page 2 (the EQ); again: back.
-# Track 8, SUB BASS
+# Track 8, SUB BASS (Drumx stem: TECH BASS)
 turn ALGO 8
 wait 40
 expect track 8
 expect sound 0
-turn PRESET 67
+turn PRESET 48
 wait 60
-expect sound 67
+expect sound 48
 expect page 2
 tap FX
 wait 40
@@ -701,8 +701,8 @@ key w0 up
 wait 400
 wavstop
 expect eq_runs 0
-expect peak_db_min -18
-expect peak_db_max -17
+expect peak_db_min -16.4
+expect peak_db_max -15.4
 # the knobs stop at their ends: LOW, MID and HIGH -15 .. +6 dB; MID FREQ 157 Hz .. 6.3 kHz (1 kHz in the middle)
 turn K1 -30 20
 expect eq1 -15
@@ -730,7 +730,8 @@ turn K4 -6 20
 expect eq4 0
 wait 1000
 expect eq_runs >-1
-# LOW -15 dB (a shelf under 150 Hz): the sub bass at F2 (87 Hz) about 10 dB lower
+# LOW -15 dB (a shelf under 150 Hz): the sub bass at F2 (87 Hz) lower (Drumx stem's TECH BASS: about 6 dB, its octave
+# and its saws are above the shelf)
 turn K1 -15 20
 wait 40
 expect eq1 -15
@@ -743,7 +744,7 @@ key w0 up
 wait 400
 wavstop
 expect eq_runs >0
-expect peak_db_max -25
+expect peak_db_max -21.5
 # MID +6 dB at 157 Hz (the bass's F2 is 87 Hz, its harmonics above): louder than flat
 turn K1 15 20
 turn K2 6 20
@@ -759,18 +760,18 @@ wait 600
 key w0 up
 wait 400
 expect peak_db_min -15
-# HIGH -15 dB (a shelf over 5 kHz) on HAT ROCK: its peak lower
+# HIGH -15 dB (a shelf over 5 kHz) on a hat (Drumx stem: PSY HAT): its peak lower
 turn K2 -6 20
 turn K3 16 20
-turn PRESET -64
+turn PRESET -31
 wait 60
-expect sound 3
+expect sound 17
 peakreset
 key w0 down 100
 wait 300
 key w0 up
 wait 300
-expect peak_db_min -18.4
+expect peak_db_min -10
 turn K4 -15 20
 wait 40
 expect eq4 -15
@@ -779,13 +780,14 @@ key w0 down 100
 wait 300
 key w0 up
 wait 300
-expect peak_db_max -19
+# (Drumx stem: PSY HAT -8.4 dBFS, through HIGH -15 dB about 10 dB lower)
+expect peak_db_max -18
 # back at 0: no band runs again (every WAV of the other tests is bit for bit 4.05's)
 turn K4 15 20
-turn PRESET 64
+turn PRESET 31
 wait 1000
 expect eq4 0
-expect sound 67
+expect sound 48
 expect eq_runs >-1
 peakreset
 key w0 down 100
@@ -793,8 +795,8 @@ wait 600
 key w0 up
 wait 400
 expect eq_runs 0
-expect peak_db_min -18
-expect peak_db_max -17
+expect peak_db_min -16.4
+expect peak_db_max -15.4
 # (the manual's picture: a little of each)
 spin K1 -4
 spin K2 3

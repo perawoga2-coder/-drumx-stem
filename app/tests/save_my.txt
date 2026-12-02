@@ -57,7 +57,7 @@ expect_sysex F0 7D 46 4C 0D 00 00 F7
 expect receiving 0
 wait 700
 expect my1 1
-expect trk7 84
+expect trk7 57
 # saved: after a restart the sample is still in its slot, the same one, and track 7 plays it
 tap SAVE
 wait 100
@@ -65,15 +65,15 @@ expect store_writes 1
 reboot
 wait 600
 expect my1 1
-expect trk7 84
+expect trk7 57
 power
 wait 3600
-expect trk7 84
+expect trk7 57
 # another sample in that slot: the saved track does not take it by itself (it is EMPTY)
 turn ALGO 6
 wait 30
 expect track 7
-turn PRESET -90
+turn PRESET -57
 wait 60
 expect trk7 0
 sysex_out
@@ -112,7 +112,7 @@ expect_sysex F0 7D 46 4C 0D 00 00 F7
 expect receiving 0
 wait 700
 expect my1 1
-expect trk7 84
+expect trk7 57
 reboot
 wait 600
 expect my1 1

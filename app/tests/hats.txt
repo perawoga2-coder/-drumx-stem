@@ -1,4 +1,4 @@
-# Drum X in the host simulator: the hi-hat helper. ARP held 5 s is the mode; KNOB 1 the style (and its tempo), KNOB 2 the
+# Drumx stem in the host simulator: the hi-hat helper (0.10: PSYTRANCE, PSY AMBIENT, TECHNO, HARD TECHNO). ARP held 5 s is the mode; KNOB 1 the style (and its tempo), KNOB 2 the
 # density; the hats are laid on the selected track at once. Any page button ends it.
 #   app/build/host/drumx_host app/tests/hats.txt app/build/host
 master 4096
@@ -16,13 +16,17 @@ expect hat_mode 1
 shot hat_mode.png
 release ARP
 wait 40
-# the first turn of KNOB 2: density 2 (the start is 2): 3 gives the DnB density 3 (every 8th and the ghosts)
+# the first turn of KNOB 2: density 2 (the start is 2): 3 gives PSYTRANCE density 3 (the style at the start: every 16th
+# but the beat)
 turn K2 1
 wait 40
 expect hat_dens 3
-expect step1 60
-expect step2 0
+expect hat_style 0
+expect step1 0
+expect step2 60
 expect step3 60
+expect step4 60
+expect step5 0
 expect step8 60
 expect step16 60
 # page 1 only: page 2 is not played (one page), step 17 stays off
@@ -31,7 +35,7 @@ expect step17 0
 turn K2 5
 wait 40
 expect hat_dens 4
-expect step2 60
+expect step1 60
 expect step15 60
 # density 1: the off 8ths
 turn K2 -9
@@ -41,33 +45,48 @@ expect step1 0
 expect step3 60
 expect step7 60
 expect step4 0
-# the style: PSYTRANCE sets 145 BPM and its own bar (density 1: the same off 8ths); density 2: the off 16ths
+# the style: PSY AMBIENT sets 100 BPM and its own bar (density 1: two hats a bar); density 2: four
 turn K1 1
 wait 40
 expect hat_style 1
-expect clk_bpm10 1450
+expect clk_bpm10 1000
+expect step5 60
+expect step13 60
+expect step3 0
 turn K2 1
 wait 40
 expect step3 60
-expect step4 60
-expect step5 0
-expect step7 60
-# PSY AMBIENT: 100 BPM, density 2 (four hats a bar)
+expect step4 0
+expect step1 0
+# TECHNO: 130 BPM, density 2 every 8th; density 3 the 16th before each beat too
 turn K1 1
 wait 40
 expect hat_style 2
-expect clk_bpm10 1000
+expect clk_bpm10 1300
+expect step1 60
+expect step2 0
 expect step3 60
-expect step4 0
+turn K2 1
+wait 40
+expect hat_dens 3
+expect step1 60
+expect step2 0
+expect step4 60
+# HARD TECHNO: 150 BPM, density 3 every 16th but the beat
+turn K1 1
+wait 40
+expect hat_style 3
+expect clk_bpm10 1500
 expect step1 0
+expect step2 60
 # past the ends it stays
 turn K1 5
 wait 40
-expect hat_style 2
+expect hat_style 3
 turn K1 -5
 wait 40
 expect hat_style 0
-expect clk_bpm10 1740
+expect clk_bpm10 1450
 tap SEQ
 wait 40
 press ARP

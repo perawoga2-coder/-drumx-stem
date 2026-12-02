@@ -5,10 +5,10 @@ wait 2200
 # the organ on track 5
 turn ALGO 4
 wait 40
-turn PRESET -14
+turn PRESET -6
 wait 60
 expect track 5
-expect sound 69
+expect sound 43
 # LFO: its page and back, as FX and ENV
 expect page 0
 tap LFO

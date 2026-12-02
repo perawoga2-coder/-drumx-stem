@@ -1,4 +1,4 @@
-# Drum X in the host simulator: every built-in sound in the list's order, middle C, the same velocity: all_sounds.wav.
+# Drumx stem in the host simulator: every built-in sound in the list's order, middle C, the same velocity: all_sounds.wav.
 #   app/build/host/drumx_host app/tests/sounds.txt app/build/host
 master 4096
 wait 600
@@ -401,170 +401,30 @@ key w4 down 100
 wait 450
 key w4 up
 wait 350
-turn PRESET 1
-wait 30
-expect sound 57
-key w4 down 100
-wait 450
-key w4 up
-wait 350
-turn PRESET 1
-wait 30
-expect sound 58
-key w4 down 100
-wait 450
-key w4 up
-wait 350
-turn PRESET 1
-wait 30
-expect sound 59
-key w4 down 100
-wait 450
-key w4 up
-wait 350
-turn PRESET 1
-wait 30
-expect sound 60
-key w4 down 100
-wait 450
-key w4 up
-wait 350
-turn PRESET 1
-wait 30
-expect sound 61
-key w4 down 100
-wait 450
-key w4 up
-wait 350
-turn PRESET 1
-wait 30
-expect sound 62
-key w4 down 100
-wait 450
-key w4 up
-wait 350
-turn PRESET 1
-wait 30
-expect sound 63
-key w4 down 100
-wait 450
-key w4 up
-wait 350
-turn PRESET 1
-wait 30
-expect sound 64
-key w4 down 100
-wait 450
-key w4 up
-wait 350
-turn PRESET 1
-wait 30
-expect sound 65
-key w4 down 100
-wait 450
-key w4 up
-wait 350
-turn PRESET 1
-wait 30
-expect sound 66
-key w4 down 100
-wait 450
-key w4 up
-wait 350
-turn PRESET 1
-wait 30
-expect sound 67
-key w4 down 100
-wait 450
-key w4 up
-wait 350
-turn PRESET 1
-wait 30
-expect sound 68
-key w4 down 100
-wait 450
-key w4 up
-wait 350
-turn PRESET 1
-wait 30
-expect sound 69
-key w4 down 100
-wait 450
-key w4 up
-wait 350
-turn PRESET 1
-wait 30
-expect sound 70
-key w4 down 100
-wait 450
-key w4 up
-wait 350
-turn PRESET 1
-wait 30
-expect sound 71
-key w4 down 100
-wait 450
-key w4 up
-wait 350
-turn PRESET 1
-wait 30
-expect sound 72
-key w4 down 100
-wait 450
-key w4 up
-wait 350
-turn PRESET 1
-wait 30
-expect sound 73
-key w4 down 100
-wait 450
-key w4 up
-wait 350
-turn PRESET 1
-wait 30
-expect sound 74
-key w4 down 100
-wait 450
-key w4 up
-wait 350
-turn PRESET 1
-wait 30
-expect sound 75
-key w4 down 100
-wait 450
-key w4 up
-wait 350
-turn PRESET 1
-wait 30
-expect sound 76
-key w4 down 100
-wait 450
-key w4 up
-wait 350
-turn PRESET 7
-wait 30
-expect sound 83
-key w4 down 100
-wait 450
-key w4 up
-wait 350
 wavstop
 expect lim_clips 0
 shot last_sound.png
-# --- the low end (the band under ~150 Hz, dBFS, as every sound is at the same loudness): a kick and a sub bass have it,
-# a hat, a cymbal and the small percussion have none. (The noises WIND and RAIN of STACK's list are not in Drum X's.)
-expect snd_lo1 >-25
-expect snd_lo22 >-34
-expect snd_lo25 >-32
-expect snd_lo67 >-30
-# Drum X's own basses (round 4): the fat ones carry more under 150 Hz than STACK's
-expect snd_lo77 >-22
-expect snd_lo78 >-22
-expect snd_lo79 >-22
-expect snd_lo80 >-30
-expect snd_lo81 >-32
-expect snd_lo82 >-35
-expect snd_lo35 <-50
-expect snd_lo42 <-50
-expect snd_lo56 <-50
-expect snd_lo58 <-50
+# --- the low end (the band under ~150 Hz, dBFS, as every sound is at the same loudness): a kick and a bass have it, a
+# hat, a cymbal and the small percussion have none (Drumx stem 0.10: its own list)
+expect snd_lo1 >-34
+expect snd_lo6 >-34
+expect snd_lo9 >-32
+expect snd_lo10 >-32
+expect snd_lo35 >-30
+expect snd_lo36 >-30
+expect snd_lo37 >-30
+expect snd_lo38 >-34
+expect snd_lo39 >-45
+expect snd_lo40 >-35
+expect snd_lo47 >-32
+# the fat basses and the held sub carry the most under 150 Hz
+expect snd_lo42 >-22
+expect snd_lo43 >-22
+expect snd_lo44 >-22
+expect snd_lo48 >-22
+expect snd_lo17 <-50
+expect snd_lo20 <-50
+expect snd_lo23 <-50
+expect snd_lo30 <-50
+expect snd_lo32 <-50
+expect snd_lo54 <-50

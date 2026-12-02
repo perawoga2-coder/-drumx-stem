@@ -13,7 +13,7 @@ tap SEQ
 wait 40
 turn ALGO 4
 wait 40
-turn PRESET -14
+turn PRESET -6
 wait 60
 tap SEQ
 wait 40

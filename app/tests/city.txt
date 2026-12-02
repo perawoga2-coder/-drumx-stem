@@ -44,69 +44,69 @@ wait 40
 # track 7, EMPTY: none. Then down the list: a tom with the kick, a clap and a rim with the snare, an open hat, a crash
 # and a ride with the hi-hat, a cowbell and a hand drum with SOUND
 expect city_grp -1
-turn PRESET 7
+turn PRESET 25
 wait 60
-expect sound 7
+expect sound 25
 expect city_grp 0
-turn PRESET 2
+turn PRESET -3
 wait 40
-expect sound 9
+expect sound 22
 expect city_grp 2
-turn PRESET 3
+turn PRESET -6
 wait 40
-expect sound 12
+expect sound 16
 expect city_grp 1
-turn PRESET 2
+turn PRESET 11
 wait 40
-expect sound 14
+expect sound 27
 expect city_grp 5
-turn PRESET 1
+turn PRESET -16
 wait 40
 expect city_grp 1
-turn PRESET 6
+turn PRESET 17
 wait 40
-expect sound 21
+expect sound 28
 expect city_grp 5
-turn PRESET -15
+turn PRESET -8
 wait 60
-expect sound 6
+expect sound 20
 expect city_grp 2
 # Drum X's own drums by their names: a kick with the kick, a snare, a finger snap and the clap with the snare, a
 # cymbal (SPLASH) with the hi-hat, the claves (CLA, but not a CLAP) with SOUND
-turn PRESET 16
+turn PRESET -19
 wait 80
-expect sound 22
+expect sound 1
 expect city_grp 0
+turn PRESET 10
+wait 60
+expect sound 11
+expect city_grp 1
+turn PRESET 12
+wait 60
+expect sound 23
+expect city_grp 2
 turn PRESET 7
 wait 60
-expect sound 29
-expect city_grp 1
-turn PRESET 14
-wait 60
-expect sound 43
-expect city_grp 2
-turn PRESET 10
-wait 60
-expect sound 53
+expect sound 30
 expect city_grp 5
-turn PRESET 10
+turn PRESET -19
 wait 60
-expect sound 63
+expect sound 11
 expect city_grp 1
 # the PIANO (KEYS) is MELODY; the bass list is BASS; a hand drum is SOUND (0.07: the single cycles are gone)
-turn PRESET 20
+turn PRESET 38
 wait 80
-expect sound 83
+expect sound 49
 expect city_grp 4
-turn PRESET -15
+turn PRESET -8
 wait 60
-expect sound 68
+expect sound 41
 expect city_grp 3
-turn PRESET -20
+turn PRESET -13
 wait 60
-expect sound 48
+expect sound 28
 expect city_grp 5
-turn PRESET -49
+turn PRESET -28
 wait 120
 expect sound 0
 expect city_grp -1

@@ -2,13 +2,27 @@
 > อ่านก่อนเริ่มงานทุกครั้ง อัปเดตท้ายทุกรอบ
 
 ## รุ่นล่าสุด
+- **0.10-beta: Drumx stem รอบ 2 — เสียงตามโจทย์ psytrance / hard psychedelic ambient / techno / hard techno (3 ธ.ค.)** สาขา ccr-drumx-stem
+  - เจ้าของสั่ง: เอาเสียงของ Drum X เฉพาะกลองสังเคราะห์และเสียงที่เข้ากับแนวนี้ (1), ฟีเจอร์ของ Drum X เอาทั้งหมด (2), เสียงที่เบาไป/ใช้งานยากให้ลบทิ้ง; ตอบ "Ok" กับแผน (ข้อที่ไม่ได้ตอบ Claude ใช้ตัวเลือก ก: ตัวช่วยไฮแฮต 4 สไตล์, TECHNO 130 / HARD TECHNO 150)
+  - **56 เสียง** (DRUMS 34, BASS 14, KEYS 2, PAD 3, FX 3) เรียงตามชนิดบนปุ่ม PRESET (kick → snare/clap → hat/cymbal → tom → perc → bass → keys → pad → fx)
+    - เก็บจาก Drum X 28 ตัว (ข้อมูลตรงเดิมทุกไบต์): PSY KICK, PSY PUNCH, KICK 909, HARD KICK, SUB KICK, SNARE 909, CLAP 909, CLAP LONG, RIDE 909, CRASH 909, TOM LOW/MID/HIGH, CLAVES, BLOCK HI, SHAKER, WATER DROP, CHIME, PSY ROLL, ACID, ACID 303, SQR BASS, SQR FAT, FAT SAW, REESE, GROWL BASS, FM BASS, SUB 808
+    - ใหม่ 28 ตัว สังเคราะห์เอง CC0 (`tools/make_stem_kit.py` + `tools/stem_sounds.json`): PSY KICK 2, DARK KICK, TECH KICK, RUMBLE KICK, DIST KICK, PSY SNARE, TECH CLAP, HARD CLAP, PSY HAT, TECH HAT, PSY OPEN 2, OPEN HAT, LONG RIDE, METAL HIT, INDUS PERC, NOISE HIT, ROLL MID, ROLL DARK, ROLL FM, TECH BASS, SPACE BELL, STAB, DRONE, DARK PAD, AIR PAD, ZAP, GLITCH, SWEEP
+    - เกณฑ์ "เบาไป" (วัดเสียงที่ออกจากตัวจำลอง: K-weighting ช่วง 100 ms ที่ดังที่สุด; กลองที่โน้ตไหนก็ได้, เสียงมีโน้ตเล่นที่โน้ตรากของมัน): เบากว่าค่ากลางของรายการเกิน 2 dB = ตัด → ตัดจาก Drum X: HAT TIGHT, FINGER SNAP, HAT 909, RIMSHOT, PEDAL HAT, SIZZLE HAT, PSY OPEN, OPEN 909, BLOCK LO; เสียงใหม่ทุกตัวผ่านเกณฑ์ (แฮตใหม่: เนื้อเสียงต่ำลงไป 4.5–5.5 kHz + ยก 1.5 dB เพราะความถี่เหนือ ~9 kHz ถูกลดตอนออกเสียง)
+    - **Claude พลาดรอบแรก**: วัดครั้งแรกชื่อเสียงเลื่อนไปหนึ่งตำแหน่ง และเล่นเบสที่ C กลาง (สูงกว่าโน้ตจริง 2 อ็อกเทฟ) จึงรายงานรายการเสียงเบาผิด; วัดใหม่แล้วเอา CHIME, CLAP 909, ACID 303, SUB 808, GROWL BASS กลับมา (ไม่ได้เบา) และตัด HAT 909, RIMSHOT (เบาจริง)
+    - ใกล้เส้น: SHAKER -2.04 dB, RIDE 909 -2.02 dB (เกินเกณฑ์นิดเดียว อยู่ในช่วงคลาดเคลื่อนของการวัด) ยังเก็บไว้ รอเจ้าของฟังแล้วตัดสิน
+  - ข้อมูลเสียง 280 525 B + 3 366 B (Drum X 0.08: 356 983 B) → ที่ว่างในภาพเครื่องมากขึ้น ~76 KB (ต้องดู CI)
+  - เสียงเริ่มต้นของแทร็ก (ค่าที่ Claude เลือกเอง เปลี่ยนได้; ชนิดเดิมของแต่ละแทร็ก): 1 PSY KICK, 2 TECH CLAP, 3 PSY HAT, 4 TECH BASS (เบสค้างแบบ sub), 5 SPACE BELL (KEYS แทน PIANO), 6 SQR BASS (ของเจ้าของ คงเดิม)
+  - ตัวช่วยไฮแฮต (ค้าง ARP 5 วิ): K1 สไตล์ PSYTRANCE 145 / PSY AMBIENT 100 / TECHNO 130 / HARD TECHNO 150 (DNB ออก); แพตเทิร์น TECHNO/HARD TECHNO เขียนเองจากแพตเทิร์นทั่วไป ยังไม่มีใครฟัง
+  - เทส: เลขเสียงในเทสแปลงด้วยการรันเทสเดิมบนตัวจำลอง 0.08 แล้วอ่านว่าแต่ละครั้งหมุนไปเสียงไหน (สคริปต์ครั้งเดียว ไม่ได้ commit) แล้วแทนด้วยเสียงชนิดเดียวกันในรายการใหม่; sounds.txt เขียนใหม่ (เล่นครบ 56 ตัว), hats.txt เขียนใหม่ (4 สไตล์), dump/ble สร้างใหม่จากตัวสร้าง; ขอบเขตตัวเลขที่ปรับเพราะเสียงต่าง (แต่ละจุดเขียนเหตุผลไว้ในเทส): env (FAT SAW), fx EQ (TECH BASS, PSY HAT), fx6 (SPACE BELL ฐาน 11 % แทน 19 %), looper (TECH BASS)
+  - ตรวจแล้ว: 27 ชุดผ่าน + mirror_check ไม่มี FAIL; ไม่มี size_t; WAV: 7 ไฟล์ตรง 0.09 (ทดสอบเสียง MY/ตัวอย่างจากแอป ไม่ใช้เสียงในตัว), 87 ไฟล์ต่าง เพราะเสียงในตัวเปลี่ยนทั้งรายการ (ตั้งใจ)
+  - ยังไม่ได้ตรวจ: /code-review (ไม่มีในเครื่องนี้ ตรวจโค้ดเอง: app.c เปลี่ยนแค่ชื่อเสียงเริ่มต้น + ตารางไฮแฮต), ตัวจำลองเว็บ (ต้องเปิด Pages ก่อน), ไม่มีใครฟังเสียงใหม่, เพลงที่ SAVE ไว้จาก Drum X ถ้าเปิดบน Drumx stem เลขเสียงจะชี้คนละตัว
+  - คอมเมนต์ในเทสหลายจุดยังเขียนชื่อเสียงเดิม (PIANO, ROCK) แต่ตัวเทสใช้เสียงใหม่แล้ว
 - **0.09-beta: Drumx stem รอบ 1 (3 ธ.ค.)**: ย้าย Drum X 0.08-beta ทั้งชุดมาไว้ใน repo `-drumx-stem` สาขา `ccr-drumx-stem` (เจ้าของเลือก 1ก: ไม่แตะ main); ไม่มีอะไรเปลี่ยนในการใช้งาน
   - เปลี่ยนเฉพาะ: รหัส `FM-1_36` (เจ้าของเลือก 2ข: เป็นเฟิร์มแวร์แยกจาก Drum X; **ชั่วคราว ยังไม่ได้ตรวจว่าไม่ซ้ำ**), ชื่อเว็บ/การ์ด "Drumx stem", ลิงก์ repo/เว็บเป็น `-drumx-stem`, VERSION 0.09-beta, dump.txt สร้างใหม่ (ต่างแค่เลขรุ่น + checksum)
   - ไม่ได้เอามา: ของที่ Claude ทำผิดใน main รอบแรก (engine 6 ตัว, ซีเควนเซอร์ 64 สเต็ป, CMake/linker/HAL เดาเอง, installer, workflow) — ยังอยู่ใน main ตามที่เจ้าของสั่งไม่ให้แตะ
   - ตรวจแล้ว: 27 ชุดผ่าน + mirror_check ไม่มี FAIL; WAV ตรง 0.08 ทุกไฟล์ (94/94)
   - ยังไม่ได้ตรวจ: build เครื่องจริง (รอ CI), ตัวจำลองเว็บ, code-review (ไม่มีโค้ดเปลี่ยน)
   - ยังค้าง/ให้เจ้าของตัดสิน: ชื่อ repo มีขีดนำหน้า (ถ้าเปลี่ยนชื่อ ลิงก์ต้องแก้ตาม); ชื่อเครื่องบน USB ยังเป็น "DRUM X FM-1"; id บน Hub ใน firmware.json ยังเป็น "drumx"; 1-CORE ยังเขียนรหัส FM-1_35 (ย้ายเข้าเมื่อเจ้าของโอเค)
-  - รอบ 2 (เสนอ): เสียงตามโจทย์แรก psytrance / hard psychedelic ambient / techno / hard techno จาก CC0 หรือสังเคราะห์เอง พร้อมรายการเสียงเดิมที่ต้องตัดให้มีที่ (เจ้าของเลือก)
 - **0.08-beta ออก release แรกแล้ว (2 ธ.ค.)**: เพิ่ม build.sh + .github/workflows/release.yml (ระบบ build ร่วมของ Firmware Hub แบบ STACK); ไฟล์ drumx-0.08-beta.fwsc แนบใน release, รหัส FM-1_35000800; ยังไม่ได้ขึ้น Firmware Hub (ต้องให้เจ้าของตัดสินใจ)
 - 0.08-beta (แก้บั๊กหน่วยความจำ 2 ตัวที่มาจาก STACK เหมือน STACK 4.22: ข้อความหน้า SEQ 36 ตัวในบัฟเฟอร์ 28, "2 BARS" ในบัฟเฟอร์ 4); ไม่มีอะไรเปลี่ยนในการใช้งาน
   - ตรวจแล้ว: 27 ชุดผ่าน (build ปกติ + ASan สะอาด รวมสล็อต/ตัวช่วยแฮต) + mirror_check; WAV ตรง 0.07 ทุกไฟล์ (94/94)

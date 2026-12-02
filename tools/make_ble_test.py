@@ -28,7 +28,8 @@ many("# STACK in the host simulator: Bluetooth MIDI (docs/PROTOCOL.md).",
      "ble connect", "wait 100", "expect bt 1", "shot ble_connected.png",
      "expect clk_follow 0", "wait 2000", "expect clk_bt_out >90", "expect clk_bt_out <105",
      "# a note in over Bluetooth plays the selected track, as one over USB does; no note is ever sent, on either",
-     "expect voices 0", "midi BLE 90 3C 64", "wait 50", "expect voices 1", "midi BLE 80 3C 00", "wait 400",
+     "expect voices 0", "midi BLE 90 3C 64", "wait 50", "expect voices 1", "midi BLE 80 3C 00", "wait 600",   # (Drumx stem: track 1's PSY KICK rings 0.5 s; it is over before the next)
+    
      "midi USB 90 3C 64", "wait 50", "expect voices 1", "midi USB 80 3C 00", "wait 1200", "expect voices 0",
      "expect bt_out 0", "expect notes_out 0",
      "# PLAY: Start goes out on both", "tap PLAY", "wait 300", "expect clk_starts 1", "tap PLAY", "wait 300",

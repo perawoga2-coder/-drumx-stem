@@ -1,23 +1,36 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
 # Copyright (C) 2026 Maker Hip
-"""Drum X's built-in sounds: app/sounds_data.h and app/SOUNDS.md from STACK 4.19's kept sounds and Drum X's own kit.
+"""Drumx stem's built-in sounds: app/sounds_data.h and app/SOUNDS.md from Drum X 0.08-beta's kept sounds and Drumx stem's
+own kit.
 
     tools/compose_sounds.py OLD_HEADER OLD_MD NEW_HEADER NEW_MD OUT_HEADER OUT_MD
 
-OLD_*   STACK 4.19-beta's app/sounds_data.h and app/SOUNDS.md (commit 166d01c of perawoga2-coder/stack). Its DRUMS, BASS and
-        single cycles are kept bit for bit (their sources are not in a repository, so they are not made again).
-NEW_*   what tools/make_sounds.py makes from tools/drumx_sounds.json (the sounds of tools/make_drumx_kit.py).
-The list is: STACK's DRUMS, then Drum X's own, then STACK's BASS, its PIANO, then its five single-cycle waves. The rest (keys,
-pads, leads, effects) is left out: the space goes to the drums."""
+OLD_*   Drum X 0.08-beta's app/sounds_data.h and app/SOUNDS.md (this repository, commit 833e5bf). The sounds named in
+        KEEP are taken bit for bit (some of their sources are not in a repository, so they are not made again).
+NEW_*   what tools/make_sounds.py makes from tools/stem_sounds.json (the sounds of tools/make_stem_kit.py).
+The list is, by category: Drum X's kept sounds of it, then Drumx stem's own. KEEP holds the Drum X sounds that fit
+psytrance, hard psychedelic ambient, techno and hard techno and are not quiet: a sound more than 2 dB under the list's
+middle loudness as it comes out of the FM-1 (the simulator; drums at any key, a pitched sound at its own root) is left out
+(the owner, 3 Dec): HAT TIGHT, FINGER SNAP, HAT 909, RIMSHOT, PEDAL HAT, SIZZLE HAT, PSY OPEN, OPEN 909, BLOCK LO."""
 import re, sys
 
-KEEP_OLD_FIRST = ["DRUMS"]
-KEEP_OLD_LAST = ["BASS"]
-# the single cycles (512 B each, the waves a synth bass will be made from in a later round), after the bass
-KEEP_OLD_KEYS = ["PIANO"]       # one long (1 s) held-key sound: the EDIT page tests of STACK are written for it
-KEEP_OLD_CYCLES = []            # 0.07: the five single cycles (VOX, GLASS, BRASS, REED, ORGAN HG) left out: room for the USB host
-DROP = {"CRASH ROCK"}           # 0.07: left out for the USB host (CRASH 909 stays)
+CATS = ["DRUMS", "BASS", "KEYS", "PAD", "LEAD", "FX"]
+KEEP = ["PSY KICK", "PSY PUNCH", "KICK 909", "HARD KICK", "SUB KICK",
+        "SNARE 909", "CLAP 909", "CLAP LONG",
+        "RIDE 909", "CRASH 909",
+        "SHAKER", "CLAVES", "BLOCK HI", "TOM LOW", "TOM MID", "TOM HIGH", "WATER DROP", "CHIME",
+        "PSY ROLL", "ACID", "ACID 303", "REESE", "GROWL BASS", "FAT SAW", "SQR FAT", "SQR BASS", "SUB 808", "FM BASS"]
+# the order on the PRESET knob: like sounds side by side (kicks, snares and claps, hats and cymbals, toms, percussion, ...)
+ORDER = ["PSY KICK", "PSY KICK 2", "PSY PUNCH", "DARK KICK", "KICK 909", "TECH KICK", "RUMBLE KICK", "HARD KICK",
+         "DIST KICK", "SUB KICK",
+         "PSY SNARE", "SNARE 909", "TECH CLAP", "CLAP 909", "CLAP LONG", "HARD CLAP",
+         "PSY HAT", "TECH HAT", "PSY OPEN 2", "OPEN HAT", "RIDE 909", "LONG RIDE", "CRASH 909",
+         "TOM LOW", "TOM MID", "TOM HIGH",
+         "METAL HIT", "INDUS PERC", "NOISE HIT", "CLAVES", "BLOCK HI", "SHAKER", "WATER DROP", "CHIME",
+         "PSY ROLL", "ROLL MID", "ROLL DARK", "ROLL FM", "ACID", "ACID 303", "SQR BASS", "SQR FAT", "FAT SAW", "REESE",
+         "GROWL BASS", "FM BASS", "SUB 808", "TECH BASS",
+         "SPACE BELL", "STAB", "DRONE", "DARK PAD", "AIR PAD", "ZAP", "GLITCH", "SWEEP"]
 
 
 def parse_header(path):
@@ -50,21 +63,23 @@ def main(a):
     narr, nrows = parse_header(nh)
     omd, nmd = parse_md(om), parse_md(nm)
     assert len(orows) == len(omd) and len(nrows) == len(nmd), "header and list disagree"
+    missing = [k for k in KEEP if k not in [r["name"] for r in orows]]
+    assert not missing, f"not in the old list: {missing}"
     final = []            # (arrays, row, md)
-    for c in KEEP_OLD_FIRST:
-        final += [(oarr, r, m) for r, m in zip(orows, omd) if cat_of(r) == c]
-    final += [(narr, r, m) for r, m in zip(nrows, nmd) if cat_of(r) != "BASS"]
-    for c in KEEP_OLD_LAST:
-        final += [(oarr, r, m) for r, m in zip(orows, omd) if cat_of(r) == c]
-    final += [(narr, r, m) for r, m in zip(nrows, nmd) if cat_of(r) == "BASS"]   # Drum X's own basses, after STACK's
-    final += [(oarr, r, m) for r, m in zip(orows, omd) if r["name"] in KEEP_OLD_KEYS]
-    final += [(oarr, r, m) for r, m in zip(orows, omd) if r["name"] in KEEP_OLD_CYCLES]
-    final = [x for x in final if x[1]["name"] not in DROP]
+    for c in CATS:
+        final += [(oarr, r, m) for r, m in zip(orows, omd) if cat_of(r) == c and r["name"] in KEEP]
+        final += [(narr, r, m) for r, m in zip(nrows, nmd) if cat_of(r) == c]
+    names = [x[1]["name"] for x in final]
+    assert len(names) == len(set(names)), "a name twice"
+    assert sorted(names) == sorted(ORDER), f"ORDER and the list differ: {set(names) ^ set(ORDER)}"
+    final.sort(key=lambda x: ORDER.index(x[1]["name"]))
+    cats = [cat_of(x[1]) for x in final]
+    assert cats == sorted(cats, key=CATS.index), "ORDER mixes the categories"
     lines = ["/* SPDX-License-Identifier: MPL-2.0",
              " * Copyright (C) 2026 Maker Hip */",
-             "/* GENERATED by tools/compose_sounds.py from STACK 4.19's kept sounds and tools/drumx_sounds.json: do not edit.",
-             " * Drum X's built-in sounds: IMA ADPCM (4 bits a sample, low nibble first) or 16-bit PCM, mono, each at the same",
-             " * loudness. Audio only; every sound's source and licence is in app/SOUNDS.md. */", ""]
+             "/* GENERATED by tools/compose_sounds.py from Drum X 0.08's kept sounds and tools/stem_sounds.json: do not edit.",
+             " * Drumx stem's built-in sounds: IMA ADPCM (4 bits a sample, low nibble first) or 16-bit PCM, mono, each at the",
+             " * same loudness. Audio only; every sound's source and licence is in app/SOUNDS.md. */", ""]
     table, total, cks = [], 0, 0
     counts = {}
     for n, (arr, r, m) in enumerate(final):
@@ -81,11 +96,12 @@ def main(a):
         counts[cat_of(r)] = counts.get(cat_of(r), 0) + 1
     lines += ["", "static const sound_t SOUNDS[] = {"] + table + ["};", f"#define NSOUNDS {len(table)}u", ""]
     open(outh, "w").write("\n".join(lines))
-    doc = ["# Drum X: the built-in sounds", "",
-           "Made by `tools/compose_sounds.py`. The DRUMS and BASS of STACK 4.19-beta are kept bit for bit; Drum X's own kit",
-           "is made by `tools/make_drumx_kit.py` (CC0 1.0, from scratch) and stored by `tools/make_sounds.py` from",
-           "`tools/drumx_sounds.json`. Every sound is audio only: no preset data and no code of another firmware. From",
-           "Felucca only rendered audio is used, with credit: Felucca by Leo Kuroshita (Hügelton Instruments).", "",
+    doc = ["# Drumx stem: the built-in sounds", "",
+           "Made by `tools/compose_sounds.py`. Sounds of Drum X 0.08-beta that fit psytrance, hard psychedelic ambient,",
+           "techno and hard techno are kept bit for bit; Drumx stem's own kit is made by `tools/make_stem_kit.py` (CC0 1.0,",
+           "from scratch) and stored by `tools/make_sounds.py` from `tools/stem_sounds.json`. Every sound is audio only: no",
+           "preset data and no code of another firmware. From Felucca only rendered audio is used, with credit: Felucca by",
+           "Leo Kuroshita (Hügelton Instruments).", "",
            f"{len(final)} sounds, {total / 1024:.1f} KiB (and {cks} B of decoder states): " + ", ".join(f"{c} {k}" for c, k in counts.items()) + ".",
            "Stored as IMA ADPCM (4 bits a sample) or, the single cycles, 16-bit PCM; mono. Every sound is brought to the same",
            "loudness (ITU-R BS.1770 K-weighting, the loudest 100 ms at -15.5 dB) with its own peak at -1.0 dBFS at most.",
@@ -93,12 +109,18 @@ def main(a):
     for n, (arr, r, m) in enumerate(final):
         doc.append(f"| {n + 1} | {m[0]} | {m[1]}")
     doc += ["", "Sources:", ""]
+    body = "\n".join(doc)
     src = set()
     for line in open(om).read().splitlines() + open(nm).read().splitlines():
         if line.startswith("- **"):
             src.add(line)
-    body = "\n".join(doc)
-    doc += [s for s in sorted(src) if not ("VCSL" in s and "VCSL" not in body)] + [""]
+    # a source line stays only if one of its sounds is in the list
+    keep_src = []
+    for s in sorted(src):
+        what = re.match(r"- \*\*[^*]+\*\*: (.*?)\. ", s)
+        if what and what.group(1) in body:
+            keep_src.append(s)
+    doc += keep_src + [""]
     open(outm, "w").write("\n".join(doc))
     print(f"{len(final)} sounds, {total} B + {cks} B of states: {counts}")
 

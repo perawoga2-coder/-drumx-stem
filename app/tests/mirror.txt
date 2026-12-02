@@ -16,7 +16,7 @@ tap SEQ
 wait 40
 turn ALGO 3
 wait 40
-turn PRESET 2
+turn PRESET -5
 wait 60
 key 7 down 100
 wait 100

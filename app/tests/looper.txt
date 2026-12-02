@@ -23,9 +23,9 @@ expect loop_trk 8
 turn ALGO 7
 wait 60
 expect track 8
-turn PRESET 5
+turn PRESET 17
 wait 60
-expect trk8 5
+expect trk8 17
 tap SEQ
 wait 40
 key w2 down 100
@@ -38,9 +38,9 @@ wait 40
 turn ALGO -1
 wait 60
 expect track 7
-turn PRESET 5
+turn PRESET 17
 wait 60
-expect trk7 5
+expect trk7 17
 tap SEQ
 wait 40
 key w6 down 100
@@ -53,7 +53,7 @@ wait 40
 turn ALGO -2
 wait 60
 expect track 5
-expect sound 83
+expect sound 49
 # --- REC with the transport stopped (the FM-1 leads): the take starts at the press, and the transport with it
 # (bar 1 is the press, Start goes out); the first layer is track 8's
 expect sounded7 >-1
@@ -87,8 +87,8 @@ expect loop_trk 7
 expect sounded8 0
 expect sounded7 1
 shot looper_moved_t7.png
-expect trk8 5
-expect trk7 5
+expect trk8 17
+expect trk7 17
 expect track 5
 wait 2000
 expect sounded8 1
@@ -139,8 +139,8 @@ wait 200
 expect loop_has 0
 expect loop_own 0
 expect loop_trk 8
-expect trk7 5
-expect trk8 5
+expect trk7 17
+expect trk8 17
 expect sounded7 >-1
 expect sounded8 >-1
 wait 2000
@@ -253,7 +253,7 @@ key 7 up
 wait 20
 turn PRESET 3
 wait 60
-expect trk7 5
+expect trk7 17
 tap SEQ
 wait 60
 expect page 0
@@ -413,8 +413,8 @@ expect loop_has 0
 expect loop_layers 0
 expect loop_own 0
 expect octave 0
-expect trk8 5
-expect trk7 5
+expect trk8 17
+expect trk7 17
 wavstop
 turn ALGO 3
 wait 60
@@ -628,9 +628,9 @@ turn SELECT 80
 wait 80
 expect clk_bpm10 1200
 # --- no seams: a note held right across a take's two ends and the loop's point (the organ)
-turn PRESET -14
+turn PRESET -6
 wait 60
-expect sound 69
+expect sound 43
 wav looper_seam.wav
 key 7 down 100
 wait 600
@@ -644,7 +644,7 @@ expect loop_layers 1
 expect loop_bars 1
 wait 6000
 wavstop
-turn PRESET 14
+turn PRESET 6
 wait 60
 # --- the pattern stopped under a take: the take is dropped; the loop waits and starts again with the pattern
 tap REC
@@ -831,7 +831,7 @@ wait 40
 turn ALGO 3
 wait 40
 expect track 4
-expect sound 67
+expect sound 48
 tap OCT-
 wait 40
 tap REC
@@ -869,7 +869,8 @@ wait 1400
 tap REC
 wait 700
 expect loop_layers 1
-expect loop_db0_600 <-30
+# (Drumx stem: track 4's TECH BASS is -22 dBFS in the loop flat and about 6 dB lower through LOW -15 dB; SUB BASS was 8)
+expect loop_db0_600 <-26.5
 press REC  # (4.17: REC held 5 s clears the whole loop; the page stays the EQ)
 wait 5100
 release REC
@@ -996,9 +997,9 @@ expect loop_own 0
 turn ALGO -2
 wait 60
 expect track 5
-turn PRESET -12
+turn PRESET -7
 wait 60
-expect sound 71
+expect sound 42
 press REC
 wait 30
 release REC

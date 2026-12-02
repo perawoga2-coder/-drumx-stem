@@ -1,0 +1,279 @@
+{
+ "roots": {
+  "stem": "stem"
+ },
+ "origin": {
+  "stem": [
+   "Drumx stem's own synthesized kit (tools/make_stem_kit.py)",
+   "CC0 1.0",
+   "Made from scratch by Maker Hip's script: no sample, preset or code of another firmware."
+  ]
+ },
+ "sounds": [
+  {
+   "cat": "DRUMS",
+   "name": "PSY KICK 2",
+   "from": "stem",
+   "file": "psy_kick2.wav",
+   "rate": 22050,
+   "secs": 0.3,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "DARK KICK",
+   "from": "stem",
+   "file": "dark_kick.wav",
+   "rate": 22050,
+   "secs": 0.35,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "TECH KICK",
+   "from": "stem",
+   "file": "tech_kick.wav",
+   "rate": 22050,
+   "secs": 0.45,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "RUMBLE KICK",
+   "from": "stem",
+   "file": "rumble_kick.wav",
+   "rate": 22050,
+   "secs": 0.9,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "DIST KICK",
+   "from": "stem",
+   "file": "dist_kick.wav",
+   "rate": 22050,
+   "secs": 0.4,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "TECH CLAP",
+   "from": "stem",
+   "file": "tech_clap.wav",
+   "rate": 22050,
+   "secs": 0.4,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "HARD CLAP",
+   "from": "stem",
+   "file": "hard_clap.wav",
+   "rate": 22050,
+   "secs": 0.4,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "PSY SNARE",
+   "from": "stem",
+   "file": "psy_snare.wav",
+   "rate": 22050,
+   "secs": 0.22,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "PSY HAT",
+   "from": "stem",
+   "file": "psy_hat.wav",
+   "rate": 22050,
+   "secs": 0.12,
+   "drum": 1,
+   "trim_db": 1.5
+  },
+  {
+   "cat": "DRUMS",
+   "name": "TECH HAT",
+   "from": "stem",
+   "file": "tech_hat.wav",
+   "rate": 22050,
+   "secs": 0.16,
+   "drum": 1,
+   "trim_db": 1.5
+  },
+  {
+   "cat": "DRUMS",
+   "name": "OPEN HAT",
+   "from": "stem",
+   "file": "open_hat.wav",
+   "rate": 22050,
+   "secs": 0.45,
+   "drum": 1,
+   "trim_db": 1.5
+  },
+  {
+   "cat": "DRUMS",
+   "name": "PSY OPEN 2",
+   "from": "stem",
+   "file": "psy_open2.wav",
+   "rate": 22050,
+   "secs": 0.26,
+   "drum": 1,
+   "trim_db": 1.5
+  },
+  {
+   "cat": "DRUMS",
+   "name": "LONG RIDE",
+   "from": "stem",
+   "file": "long_ride.wav",
+   "rate": 22050,
+   "secs": 1.0,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "METAL HIT",
+   "from": "stem",
+   "file": "metal_hit.wav",
+   "rate": 22050,
+   "secs": 0.45,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "INDUS PERC",
+   "from": "stem",
+   "file": "indus_perc.wav",
+   "rate": 22050,
+   "secs": 0.25,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "NOISE HIT",
+   "from": "stem",
+   "file": "noise_hit.wav",
+   "rate": 22050,
+   "secs": 0.3,
+   "drum": 1
+  },
+  {
+   "cat": "BASS",
+   "name": "ROLL MID",
+   "from": "stem",
+   "file": "roll_mid.wav",
+   "rate": 22050,
+   "hz": 65.0,
+   "secs": 0.18
+  },
+  {
+   "cat": "BASS",
+   "name": "ROLL DARK",
+   "from": "stem",
+   "file": "roll_dark.wav",
+   "rate": 22050,
+   "hz": 65.0,
+   "secs": 0.18
+  },
+  {
+   "cat": "BASS",
+   "name": "ROLL FM",
+   "from": "stem",
+   "file": "roll_fm.wav",
+   "rate": 22050,
+   "hz": 65.0,
+   "secs": 0.18
+  },
+  {
+   "cat": "BASS",
+   "name": "TECH BASS",
+   "from": "stem",
+   "file": "tech_bass.wav",
+   "rate": 22050,
+   "hz": 65.0,
+   "loop": [
+    0.14,
+    0.2
+   ]
+  },
+  {
+   "cat": "KEYS",
+   "name": "SPACE BELL",
+   "from": "stem",
+   "file": "space_bell.wav",
+   "rate": 22050,
+   "secs": 1.0
+  },
+  {
+   "cat": "KEYS",
+   "name": "STAB",
+   "from": "stem",
+   "file": "stab.wav",
+   "rate": 22050,
+   "secs": 0.4
+  },
+  {
+   "cat": "PAD",
+   "name": "DRONE",
+   "from": "stem",
+   "file": "drone.wav",
+   "rate": 22050,
+   "hz": 130.0,
+   "loop": [
+    0.45,
+    0.5
+   ]
+  },
+  {
+   "cat": "PAD",
+   "name": "DARK PAD",
+   "from": "stem",
+   "file": "dark_pad.wav",
+   "rate": 22050,
+   "hz": 130.0,
+   "loop": [
+    0.45,
+    0.5
+   ]
+  },
+  {
+   "cat": "PAD",
+   "name": "AIR PAD",
+   "from": "stem",
+   "file": "air_pad.wav",
+   "rate": 22050,
+   "noise": 1,
+   "loop": [
+    0.3,
+    0.6
+   ],
+   "fade": 0.15
+  },
+  {
+   "cat": "FX",
+   "name": "ZAP",
+   "from": "stem",
+   "file": "zap.wav",
+   "rate": 22050,
+   "secs": 0.3
+  },
+  {
+   "cat": "FX",
+   "name": "GLITCH",
+   "from": "stem",
+   "file": "glitch.wav",
+   "rate": 22050,
+   "secs": 0.18
+  },
+  {
+   "cat": "FX",
+   "name": "SWEEP",
+   "from": "stem",
+   "file": "sweep.wav",
+   "rate": 22050,
+   "secs": 1.2,
+   "drum": 1
+  }
+ ]
+}
