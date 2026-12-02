@@ -1,0 +1,1029 @@
+# STACK in the host simulator: the looper on REC (4.03: a take starts the moment REC goes down; 4.04: REC starts the
+# transport too, and the loop moves between tracks 8 and 7 each time a take is in), and SELECT as the tempo.
+#   app/build/host/stack_host app/tests/looper.txt app/build/host
+master 4096
+wait 2200
+# --- OCT- and OCT+ together are no chord any more: no mode; each moves the octave when it is let go
+expect loop_own 0
+press OCT-
+wait 20
+press OCT+
+wait 60
+release OCT+
+wait 20
+expect octave 1
+release OCT-
+wait 60
+expect octave 0
+expect loop_own 0
+expect loop_state 0
+expect loop_trk 8
+# tracks 8 and 7 get sounds of their own (the fifth of the list) and a step each: each sleeps under the loop while
+# it is there, and sounds again when it has moved on
+turn ALGO 7
+wait 60
+expect track 8
+turn PRESET 5
+wait 60
+expect trk8 5
+tap SEQ
+wait 40
+key w2 down 100
+wait 20
+key w2 up
+wait 40
+expect step3 60
+tap SEQ
+wait 40
+turn ALGO -1
+wait 60
+expect track 7
+turn PRESET 5
+wait 60
+expect trk7 5
+tap SEQ
+wait 40
+key w6 down 100
+wait 20
+key w6 up
+wait 40
+expect step7 60
+tap SEQ
+wait 40
+turn ALGO -2
+wait 60
+expect track 5
+expect sound 83
+# --- REC with the transport stopped (the FM-1 leads): the take starts at the press, and the transport with it
+# (bar 1 is the press, Start goes out); the first layer is track 8's
+expect sounded7 >-1
+expect sounded8 >-1
+wav looper_rec_stopped.wav
+press REC
+wait 30
+expect playing 1
+expect clk_starts 1
+expect loop_state 2
+expect loop_own 1
+expect loop_trk 8
+shot looper_rec_stopped.png
+release REC
+key 7 down 100
+wait 300
+key 7 up
+wait 900
+tap REC
+wait 800
+expect loop_state 0
+expect loop_layers 1
+expect loop_bars 1
+expect loop_total 88200
+# (4.05: the take hears the playing with its effects, a block late: its first sample is 256 frames before the
+# press, so bar 1 starts 256 frames into the loop)
+expect loop_off 256
+# the take is in: the loop moved to track 7 (T7L) at once, the screen says LOOP -> T7. Track 8 slept under the take
+# and has its sound and step again; track 7's sleep now (it sounded in bar 1)
+expect loop_trk 7
+expect sounded8 0
+expect sounded7 1
+shot looper_moved_t7.png
+expect trk8 5
+expect trk7 5
+expect track 5
+wait 2000
+expect sounded8 1
+expect sounded7 0
+# a layer on top: once round; in, and the loop is on track 8 again; track 7 sounds again, track 8 sleeps
+tap REC
+wait 30
+expect loop_state 2
+key 9 down 100
+wait 300
+key 9 up
+wait 1900
+expect loop_state 0
+expect loop_layers 2
+expect loop_trk 8
+expect sounded7 >-1
+expect sounded8 >-1
+wait 2000
+expect sounded7 1
+expect sounded8 0
+shot looper_moved_t8.png
+# an undo does not move it (4.18: GLO held, then OCT-: at once, no waiting)
+press GLO
+wait 30
+tap OCT-
+wait 30
+release GLO
+wait 30
+tap GLO   # (0.07: GLO has a page 2: one more press leaves it)
+wait 30
+tap GLO
+wait 30
+wait 200
+expect loop_layers 1
+expect loop_has 1
+expect loop_trk 8
+expect sounded7 >-1
+expect sounded8 >-1
+wait 2000
+expect sounded7 1
+expect sounded8 0
+# a clear: both tracks are their own again; the next first layer is track 8's
+press REC  # (4.17: REC held 5 s clears the whole loop)
+wait 5100
+release REC
+wait 30
+wait 200
+expect loop_has 0
+expect loop_own 0
+expect loop_trk 8
+expect trk7 5
+expect trk8 5
+expect sounded7 >-1
+expect sounded8 >-1
+wait 2000
+expect sounded7 1
+expect sounded8 1
+wavstop
+tap REC
+wait 100
+expect loop_state 2
+expect loop_trk 8
+press GLO
+wait 30
+tap OCT-
+wait 30
+release GLO
+tap GLO   # (0.07: GLO has a page 2: one more press leaves it)
+wait 30
+wait 30
+tap GLO
+wait 30
+wait 100
+expect loop_state 0
+expect loop_own 0
+# (the steps of 7 and 8 off again, the transport stopped: the rest is heard as the loop alone)
+tap PLAY
+wait 200
+expect playing 0
+turn ALGO 2
+wait 60
+expect track 7
+tap SEQ
+wait 40
+key w6 down 100
+wait 20
+key w6 up
+wait 40
+expect step7 0
+tap SEQ
+wait 40
+turn ALGO 1
+wait 60
+tap SEQ
+wait 40
+key w2 down 100
+wait 20
+key w2 up
+wait 40
+expect step3 0
+tap SEQ
+wait 40
+turn ALGO -3
+wait 60
+expect track 5
+# --- REC goes down while it plays (700 ms into a bar): it records from that moment, REC lit, the screen says so
+wav looper_three_layers.wav
+tap PLAY
+wait 700
+press REC
+wait 30
+expect loop_state 2
+expect loop_own 1
+shot looper_recording.png
+leds
+release REC
+wait 30
+expect loop_state 2
+key 7 down 100
+wait 300
+key 7 up
+wait 900
+# REC again after 1.3 s: the nearest whole number of bars is one (2 s): it records on to there (REC blinks), then plays
+tap REC
+wait 60
+expect loop_state 2
+shot looper_recording_on.png
+wait 500
+expect loop_state 2
+wait 200
+expect loop_state 0
+expect loop_layers 1
+expect loop_has 1
+expect loop_bars 1
+expect loop_total 88200
+expect loop_khz 22
+expect loop_undo 1
+shot looper_one_layer.png
+# with no key down the loop is heard
+expect voices 0
+peakreset
+wait 1000
+expect peak_db_min -40
+# --- the take in, the loop moved to track 7: T7L. Its keys are silent, PRESETS and SEQ do nothing, its own sound
+# sleeps. LEVEL there is the loop's own: track 7's and track 8's stay theirs. Selecting it says nothing (4.07: its
+# LEVEL is worth selecting it for); a key played there says why it is silent
+expect loop_trk 7
+turn ALGO 2
+wait 60
+expect track 7
+expect msg_SELECT_ANOTHER 0
+shot looper_t7l.png
+# (4.08: the bottom line's corner says LOOP and its length, not track 7's own sound's group and place)
+expect scr_LOOP_1_BAR 1
+expect scr_DRUMS 0
+key 7 down 100
+wait 60
+expect voices 0
+expect msg_THE_LOOP'S_TRACK:_SELECT_ANOTHER 1
+shot looper_t7l_key.png
+key 7 up
+wait 20
+turn PRESET 3
+wait 60
+expect trk7 5
+tap SEQ
+wait 60
+expect page 0
+expect level 80
+turn K4 -10
+wait 60
+expect level 70
+key 7 down 100
+wait 60
+key 7 up
+wait 20
+expect msg_SELECT_ANOTHER 1
+# another track selected: the message for T7L goes at once
+turn ALGO 1
+wait 60
+expect track 8
+expect msg_SELECT_ANOTHER 0
+expect scr_LOOP 0
+expect level 80
+turn ALGO -1
+wait 60
+turn K4 10
+wait 60
+expect level 80
+turn ALGO -2
+wait 60
+expect track 5
+# --- a layer on top: from the moment REC goes down (it waits in the queue while REC is down: state 1; taken when it
+# is let go: 2); it ends by itself after once round the loop
+press REC
+wait 30
+expect loop_state 2
+shot looper_layer_two.png
+release REC
+wait 30
+expect loop_state 2
+expect loop_undo 0
+key 9 down 100
+wait 300
+key 9 up
+wait 1500
+expect loop_state 2
+wait 200
+expect loop_state 0
+expect loop_layers 2
+expect loop_undo 1
+expect loop_trk 8
+# a third, ended by REC before it is once round: it is in at once (the rest of the loop is as it was), on track 7
+wait 500
+tap REC
+wait 100
+key 12 down 100
+wait 200
+key 12 up
+wait 100
+tap REC
+wait 150
+expect loop_state 0
+expect loop_layers 3
+expect loop_trk 7
+shot looper_three_layers.png
+wait 4200
+wavstop
+expect lim_clips 0
+# --- 4.15: REC only records: a hold is a press, nothing more. Layers are taken off with GLO held and OCT- (4.18: at
+# once, no 3 s to wait, nothing said on the screen): OCT- takes the newest off; the pattern plays on
+wav looper_undo.wav
+press REC
+wait 1500
+expect loop_state 2
+release REC
+wait 60
+expect loop_state 2
+wait 1200
+expect loop_state 0
+expect loop_layers 4
+expect loop_undo 1
+# OCT- alone is the octave, as ever: it takes no layer off (also after a GLO + OCT- before)
+tap OCT-
+wait 60
+expect octave -1
+expect loop_layers 4
+expect loop_undo 1
+tap OCT+
+wait 60
+expect octave 0
+expect loop_layers 4
+press GLO
+wait 30
+expect msg_OCT-:_UNDO_THE_LAST_LAYER 0
+shot looper_glo_held.png
+tap OCT-
+wait 200
+expect msg_LAYER_4_UNDONE 0
+expect loop_layers 3
+expect loop_undo 0
+expect loop_has 1
+expect playing 1
+release GLO
+wait 30
+expect octave 0
+tap GLO   # (0.07: GLO has a page 2: one more press leaves it)
+wait 30
+tap GLO
+wait 30
+expect page 0
+# again: only one layer can be undone (nothing is said)
+press GLO
+wait 30
+tap OCT-
+wait 200
+expect msg_ONLY_1_LAYER_CAN_BE_UNDONE 0
+expect loop_layers 3
+release GLO
+wait 30
+tap GLO   # (0.07: GLO has a page 2: one more press leaves it)
+wait 30
+tap GLO
+wait 30
+expect octave 0
+wait 1500
+wavstop
+# GLO held and OCT- is the undo, never the octave: the octave stays; OCT- alone moves it, as ever
+press GLO
+wait 30
+tap OCT-
+wait 60
+release GLO
+tap GLO   # (0.07: GLO has a page 2: one more press leaves it)
+wait 30
+wait 30
+tap GLO
+wait 30
+expect octave 0
+expect loop_layers 3
+tap OCT-
+wait 60
+expect octave -1
+tap OCT+
+wait 60
+expect octave 0
+# --- REC held 5 s (4.17): the whole loop goes, the pattern playing on; tracks 7 and 8 are their own
+wav looper_clear.wav
+press REC  # (4.17: REC held 5 s clears the whole loop)
+wait 2000
+expect scr_HOLD_5_S:_CLEAR_THE_LOOP 1
+expect loop_has 1
+shot looper_rec_held.png
+wait 3100
+expect msg_LOOP_CLEARED 1
+expect loop_has 0
+expect playing 1
+shot looper_cleared.png
+release REC
+wait 200
+expect loop_has 0
+expect loop_layers 0
+expect loop_own 0
+expect octave 0
+expect trk8 5
+expect trk7 5
+wavstop
+turn ALGO 3
+wait 60
+key 7 down 100
+wait 60
+expect voices >0
+key 7 up
+wait 500
+turn ALGO -3
+wait 60
+# a first layer whose REC is held on: it records all the same
+press REC
+wait 1000
+expect loop_state 2
+expect loop_own 1
+shot looper_hold_take.png
+release REC
+wait 100
+expect loop_state 2
+# a first layer's take, GLO held and OCT-: the take goes at once; track 8 stays its own
+press GLO
+wait 30
+tap OCT-
+wait 100
+expect msg_TAKE_CANCELLED 0
+release GLO
+tap GLO   # (0.07: GLO has a page 2: one more press leaves it)
+wait 30
+wait 30
+tap GLO
+wait 100
+expect loop_state 0
+expect loop_own 0
+expect loop_has 0
+# --- rounding down: REC again after 2.6 s: one bar is nearest; it is cut there and plays at once
+tap REC
+wait 500
+key 7 down 100
+wait 300
+key 7 up
+wait 1760
+tap REC
+wait 60
+expect loop_state 0
+expect loop_bars 1
+expect loop_total 88200
+peakreset
+wait 2000
+expect peak_db_min -40
+press REC  # (4.17: REC held 5 s clears the whole loop)
+wait 5100
+release REC
+wait 30
+wait 200
+expect loop_has 0
+# --- rounding up to two bars: REC again after 3.2 s; it records on to 4 s. The memory holds 8 s at 22 kHz
+tap REC
+wait 2200
+key 9 down 100
+wait 300
+key 9 up
+wait 660
+tap REC
+wait 600
+expect loop_state 2
+wait 300
+expect loop_state 0
+expect loop_bars 2
+expect loop_total 176400
+expect loop_khz 22
+expect loop_layers 1
+# a layer on top of two bars, left alone: once round (4 s)
+tap REC
+wait 3800
+expect loop_state 2
+wait 300
+expect loop_state 0
+expect loop_layers 2
+press REC  # (4.17: REC held 5 s clears the whole loop)
+wait 5100
+release REC
+wait 30
+wait 200
+expect loop_has 0
+# --- a first layer left running: at 120 four bars (8 s) are all the memory holds: it ends by itself there, and says so
+tap REC
+wait 100
+key 7 down 100
+wait 2300
+key 7 up
+wait 3000
+expect loop_state 2
+shot looper_time_left.png
+wait 2500
+expect loop_state 2
+wait 200
+expect loop_state 0
+expect loop_layers 1
+expect loop_bars 4
+expect loop_total 352800
+expect loop_khz 22
+shot looper_full.png
+peakreset
+wait 2000
+expect peak_db_min -40
+# a layer on top of four bars, ended early: in at once
+tap REC
+wait 700
+key 12 down 100
+wait 300
+key 12 up
+tap REC
+wait 200
+expect loop_state 0
+expect loop_layers 2
+wait 8000
+expect lim_clips 0
+press REC  # (4.17: REC held 5 s clears the whole loop)
+wait 5100
+release REC
+wait 30
+wait 200
+expect loop_has 0
+# --- SELECT is the tempo, a beat a minute a click, 40 to 240 (EDIT 2's KNOB 4 shows the same)
+tap PLAY
+wait 200
+expect clk_bpm10 1200
+turn SELECT 5
+wait 60
+expect clk_bpm10 1250
+shot looper_tempo.png
+turn SELECT -100
+wait 60
+expect clk_bpm10 400
+turn SELECT 250
+wait 80
+expect clk_bpm10 2400
+tap EDIT
+wait 40
+tap EDIT
+wait 40
+turn K4 -10
+wait 40
+expect clk_bpm10 2300
+turn SELECT 10
+wait 60
+expect clk_bpm10 2400
+tap EDIT
+wait 40
+# --- at 240 a bar is a second. REC 300 ms into a bar, again after 1.8 s: two bars
+tap PLAY
+wait 1300
+tap REC
+wait 100
+key 7 down 100
+wait 1200
+key 7 up
+wait 360
+tap REC
+wait 60
+expect loop_state 2
+wait 340
+expect loop_state 0
+expect loop_bars 2
+expect loop_total 88200
+expect loop_khz 22
+# it holds to its bars round after round (this tempo is not the one a bar is a whole number of frames at: steered)
+wait 6000
+expect loop_drift 0
+# a layer on top, once round
+tap REC
+wait 1900
+expect loop_state 2
+wait 200
+expect loop_state 0
+expect loop_layers 2
+wait 3000
+expect loop_drift 0
+# the tempo changed under a loop: it does not stretch, and the screen says so
+turn SELECT -40
+wait 3000
+expect loop_drift 1
+shot looper_out_of_time.png
+press REC  # (4.17: REC held 5 s clears the whole loop)
+wait 5100
+release REC
+wait 30
+wait 200
+expect loop_has 0
+# --- at 40 a bar is 6 s: one bar is all that fits (REC again after 2 s: it records on to 6 s)
+turn SELECT -200
+wait 80
+expect clk_bpm10 400
+tap REC
+wait 2000
+tap REC
+wait 3800
+expect loop_state 2
+wait 400
+expect loop_state 0
+expect loop_bars 1
+expect loop_total 264600
+expect loop_layers 1
+press REC  # (4.17: REC held 5 s clears the whole loop)
+wait 5100
+release REC
+wait 30
+wait 200
+expect loop_has 0
+turn SELECT 80
+wait 80
+expect clk_bpm10 1200
+# --- no seams: a note held right across a take's two ends and the loop's point (the organ)
+turn PRESET -14
+wait 60
+expect sound 69
+wav looper_seam.wav
+key 7 down 100
+wait 600
+tap REC
+wait 1700
+tap REC
+wait 2300
+key 7 up
+wait 300
+expect loop_layers 1
+expect loop_bars 1
+wait 6000
+wavstop
+turn PRESET 14
+wait 60
+# --- the pattern stopped under a take: the take is dropped; the loop waits and starts again with the pattern
+tap REC
+wait 300
+expect loop_state 2
+tap PLAY
+wait 200
+expect loop_state 0
+expect loop_layers 1
+expect loop_has 1
+tap PLAY
+wait 300
+peakreset
+wait 2500
+expect peak_db_min -40
+press REC  # (4.17: REC held 5 s clears the whole loop)
+wait 5100
+release REC
+wait 30
+wait 200
+expect loop_has 0
+# --- on the step page a take records the steps of the track on it (the kick), not the other tracks' steps
+tap PLAY
+wait 200
+turn ALGO -4
+wait 60
+expect track 1
+tap SEQ
+wait 40
+key w0 down 100
+wait 20
+key w0 up
+key w8 down 100
+wait 20
+key w8 up
+wait 40
+tap PLAY
+wait 200
+tap REC
+wait 1500
+expect loop_state 2
+tap REC
+wait 700
+expect loop_layers 1
+tap SEQ
+wait 40
+tap SEQ
+wait 40
+key w0 down 100
+wait 20
+key w0 up
+key w8 down 100
+wait 20
+key w8 up
+wait 40
+tap SEQ
+wait 40
+wav looper_steps_recorded.wav
+peakreset
+wait 2100
+expect peak_db_min -40
+wavstop
+# --- 4.05: a take records the playing with its track's effects, as it is heard. A short note on track 5 (the
+# piano), dry: the loop is silent after it. With REVERB on HALL, all the way: the hall's tail is in the loop too
+press REC  # (4.17: REC held 5 s clears the whole loop)
+wait 5100
+release REC
+wait 30
+wait 200
+expect loop_has 0
+turn ALGO 4
+wait 60
+expect track 5
+expect fxa 0
+wav looper_fx_dry.wav
+tap REC
+wait 30
+expect loop_state 2
+key 7 down 100
+wait 100
+key 7 up
+wait 1700
+tap REC
+wait 700
+expect loop_layers 1
+expect loop_bars 1
+expect loop_db0_400 >-30
+expect loop_db1000_1900 <-70
+wait 2000
+wavstop
+press REC  # (4.17: REC held 5 s clears the whole loop)
+wait 5100
+release REC
+wait 30
+wait 200
+expect loop_has 0
+tap FX
+wait 60
+turn K1 3
+wait 30
+expect fxa 3
+turn K2 60
+wait 30
+expect fxak 53
+# FX twice: its page 2 (the EQ, 4.06), then back (in the 140 ms one press and a wait took before)
+press FX
+wait 38
+release FX
+wait 28
+press FX
+wait 38
+release FX
+wait 28
+wav looper_fx_reverb.wav
+tap REC
+wait 30
+expect loop_state 2
+key 7 down 100
+wait 100
+key 7 up
+wait 1700
+tap REC
+wait 700
+expect loop_layers 1
+expect loop_bars 1
+expect loop_db0_400 >-30
+expect loop_db1000_1900 >-45
+wait 2000
+wavstop
+tap FX
+wait 60
+turn K2 -53
+turn K1 -3
+wait 30
+expect fxa 0
+expect fxak 0
+# FX twice: its page 2 (the EQ, 4.06), then back (in the 140 ms one press and a wait took before)
+press FX
+wait 38
+release FX
+wait 28
+press FX
+wait 38
+release FX
+wait 28
+turn ALGO -4
+wait 60
+expect track 1
+# under a clock in the tempo is the clock's: SELECT changes nothing, and says who leads
+clock 60 20
+expect clk_follow 1
+turn SELECT 10
+clock 10 20
+expect clk_bpm10 >1240
+expect clk_bpm10 <1260
+shot looper_tempo_clock_in.png
+# REC with the transport stopped while a clock comes in: nothing (the transport is the clock's to start); the screen
+# says the clock must run
+tap PLAY
+clock 10 20
+expect playing 0
+press REC
+clock 1 20
+release REC
+clock 10 20
+expect loop_state 0
+expect loop_layers 1
+expect playing 0
+shot looper_clock_must_run.png
+# --- nothing saved: a restart, and the loop is gone; the flash was never written
+wait 700
+expect store_writes 0
+reboot
+wait 2200
+expect loop_has 0
+expect loop_own 0
+expect loop_layers 0
+expect store_writes 0
+expect lim_clips 0
+# --- 4.06: the take hears the track's EQ (FX page 2) too. Track 4, the sub bass at F2 (87 Hz): a take dry, then
+# one with LOW at -15 dB: the second loop about 10 dB lower
+turn ALGO -8
+wait 40
+turn ALGO 3
+wait 40
+expect track 4
+expect sound 67
+tap OCT-
+wait 40
+tap REC
+wait 30
+expect loop_state 2
+key w0 down 100
+wait 400
+key w0 up
+wait 1400
+tap REC
+wait 700
+expect loop_layers 1
+expect loop_db0_600 >-26
+press REC  # (4.17: REC held 5 s clears the whole loop)
+wait 5100
+release REC
+wait 30
+wait 200
+expect loop_has 0
+tap FX
+wait 40
+tap FX
+wait 40
+expect page 9
+turn K1 -15 20
+wait 40
+expect eq1 -15
+tap REC
+wait 30
+expect loop_state 2
+key w0 down 100
+wait 400
+key w0 up
+wait 1400
+tap REC
+wait 700
+expect loop_layers 1
+expect loop_db0_600 <-30
+press REC  # (4.17: REC held 5 s clears the whole loop; the page stays the EQ)
+wait 5100
+release REC
+wait 40
+expect page 9
+wait 200
+turn K1 15 20
+tap FX
+wait 40
+expect page 0
+tap OCT+
+wait 40
+tap PLAY
+wait 200
+expect lim_clips 0
+# --- 4.09: a key on the loop's track while a take runs: the header stays the take's (RECORDING LAYER, the time
+# left); THE LOOP'S TRACK: SELECT ANOTHER does not cover it. Once the take is in, the key says it again
+expect loop_has 0
+expect loop_trk 8
+tap REC
+wait 60
+expect loop_state 2
+turn ALGO 7
+wait 60
+expect track 8
+key 7 down 100
+wait 60
+expect voices 0
+expect msg_SELECT_ANOTHER 0
+key 7 up
+turn PRESET 1
+wait 60
+expect msg_SELECT_ANOTHER 0
+# (4.09: not silent either: it is said on the bottom line, where the hints are; the header stays the take's)
+expect scr_THE_LOOP'S_TRACK:_SELECT_ANOTHER 1
+tap SEQ
+wait 40
+expect page 0
+expect msg_SELECT_ANOTHER 0
+expect scr_THE_LOOP'S_TRACK:_SELECT_ANOTHER 1
+# the EDIT pages' words for the loop's track go there too: NOTHING TO EDIT (the button, a knob), NOTHING TO FIT
+tap EDIT
+wait 40
+expect page 5
+expect msg_NOTHING_TO_EDIT 0
+expect scr_THE_LOOP'S_TRACK:_NOTHING_TO_EDIT 1
+wait 1700
+expect scr_NOTHING_TO_EDIT 0
+turn K1 1
+wait 40
+expect msg_NOTHING_TO_EDIT 0
+expect scr_THE_LOOP'S_TRACK:_NOTHING_TO_EDIT 1
+tap EDIT
+wait 40
+expect page 7
+# (4.10: the page's name goes on the bottom line too; the header stays the take's)
+expect msg_EDIT_PAGE_2 0
+expect scr_EDIT_PAGE_2 1
+turn K2 1
+wait 40
+expect msg_NOTHING_TO_FIT 0
+expect scr_THE_LOOP'S_TRACK:_NOTHING_TO_FIT 1
+shot looper_t8l_take_hint.png
+tap EDIT
+wait 40
+expect page 0
+expect msg_TRACKS_PAGE 0
+expect scr_TRACKS_PAGE 1
+# FX, its page 2 and back; ENV: the same
+tap FX
+wait 40
+expect page 2
+expect msg_FX_PAGE 0
+expect scr_FX_PAGE 1
+tap FX
+wait 40
+expect scr_FX_PAGE_2:_EQ 1
+tap FX
+wait 40
+expect page 0
+tap ENV
+wait 40
+expect msg_ENV_PAGE 0
+expect scr_ENV_PAGE 1
+tap ENV
+wait 40
+expect page 0
+expect loop_state 2
+tap REC
+wait 2500
+expect loop_state 0
+expect loop_has 1
+expect loop_trk 7
+turn ALGO -1
+wait 60
+expect track 7
+key 7 down 100
+wait 60
+expect msg_THE_LOOP'S_TRACK:_SELECT_ANOTHER 1
+key 7 up
+wait 20
+# --- REC held 5 s (4.17): the loop goes, and the layer the press began with it
+press REC
+wait 5100
+expect msg_LOOP_CLEARED 1
+release REC
+wait 200
+expect loop_has 0
+expect loop_state 0
+# a take with no loop under it, REC pressed (its end) and held 5 s: what it made goes, there and then
+tap REC
+wait 1000
+expect loop_state 2
+expect loop_has 0
+press REC
+wait 5100
+release REC
+wait 200
+expect loop_state 0
+expect loop_has 0
+expect loop_own 0
+# --- 4.14: the seam. A pad (STRINGS) struck in the take and held across the first layer's close: its tail is laid
+# on the loop's start, so the sound runs on round the seam (no 10 ms dip to silence, no tail cut off)
+turn ALGO -2
+wait 60
+expect track 5
+turn PRESET -12
+wait 60
+expect sound 71
+press REC
+wait 30
+release REC
+wait 300
+key 0 down 100
+wait 1500
+tap REC
+wait 900
+key 0 up
+wait 600
+expect loop_has 1
+expect loop_state 0
+expect loop_seam >500
+# a layer on top with the pad held across its end (REC again): its tail is laid on from where it ended, no 10 ms
+# fade to the loop under it
+key 0 down 100
+wait 200
+press REC
+wait 30
+release REC
+wait 700
+tap REC
+wait 600
+key 0 up
+wait 900
+expect loop_state 0
+expect loop_layers 2
+expect loop_tailseam >500

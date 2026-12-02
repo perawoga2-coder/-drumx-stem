@@ -1,0 +1,485 @@
+{
+ "roots": {
+  "synth": "synth"
+ },
+ "origin": {
+  "synth": [
+   "Drum X's own synthesized kit (tools/make_drumx_kit.py)",
+   "CC0 1.0",
+   "Made from scratch by Maker Hip's script: no sample, preset or code of another firmware."
+  ]
+ },
+ "sounds": [
+  {
+   "cat": "DRUMS",
+   "name": "PSY KICK",
+   "from": "synth",
+   "file": "psy_kick.wav",
+   "rate": 22050,
+   "secs": 0.5,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "PSY PUNCH",
+   "from": "synth",
+   "file": "psy_punch.wav",
+   "rate": 22050,
+   "secs": 0.38,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "DNB KICK",
+   "from": "synth",
+   "file": "dnb_kick.wav",
+   "rate": 22050,
+   "secs": 0.28,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "SUB KICK",
+   "from": "synth",
+   "file": "sub_kick.wav",
+   "rate": 22050,
+   "secs": 0.95,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "KICK 909",
+   "from": "synth",
+   "file": "kick_909.wav",
+   "rate": 22050,
+   "secs": 0.4,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "HARD KICK",
+   "from": "synth",
+   "file": "hard_kick.wav",
+   "rate": 22050,
+   "secs": 0.34,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "DNB SNARE",
+   "from": "synth",
+   "file": "dnb_snare.wav",
+   "rate": 22050,
+   "secs": 0.32,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "DNB SNARE 2",
+   "from": "synth",
+   "file": "dnb_crack.wav",
+   "rate": 22050,
+   "secs": 0.26,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "SNARE 909",
+   "from": "synth",
+   "file": "snare_909.wav",
+   "rate": 22050,
+   "secs": 0.34,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "GHOST SNARE",
+   "from": "synth",
+   "file": "ghost_snare.wav",
+   "rate": 22050,
+   "secs": 0.11,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "RIMSHOT",
+   "from": "synth",
+   "file": "rimshot.wav",
+   "rate": 22050,
+   "secs": 0.08,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "CLAP 909",
+   "from": "synth",
+   "file": "clap_909.wav",
+   "rate": 22050,
+   "secs": 0.4,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "CLAP LONG",
+   "from": "synth",
+   "file": "clap_long.wav",
+   "rate": 22050,
+   "secs": 0.5,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "HAT 909",
+   "from": "synth",
+   "file": "hat_909.wav",
+   "rate": 22050,
+   "secs": 0.16,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "HAT TIGHT",
+   "from": "synth",
+   "file": "hat_tight.wav",
+   "rate": 22050,
+   "secs": 0.09,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "OPEN 909",
+   "from": "synth",
+   "file": "open_909.wav",
+   "rate": 22050,
+   "secs": 0.55,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "PEDAL HAT",
+   "from": "synth",
+   "file": "pedal_hat.wav",
+   "rate": 22050,
+   "secs": 0.12,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "SIZZLE HAT",
+   "from": "synth",
+   "file": "sizzle_hat.wav",
+   "rate": 22050,
+   "secs": 0.7,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "PSY OPEN",
+   "from": "synth",
+   "file": "psy_open.wav",
+   "rate": 22050,
+   "secs": 0.3,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "RIDE 909",
+   "from": "synth",
+   "file": "ride_909.wav",
+   "rate": 22050,
+   "secs": 0.9,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "CRASH 909",
+   "from": "synth",
+   "file": "crash_909.wav",
+   "rate": 22050,
+   "secs": 1.0,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "SPLASH",
+   "from": "synth",
+   "file": "splash.wav",
+   "rate": 22050,
+   "secs": 0.55,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "CHINA",
+   "from": "synth",
+   "file": "china.wav",
+   "rate": 22050,
+   "secs": 0.65,
+   "drum": 1,
+   "tail": 0.08
+  },
+  {
+   "cat": "DRUMS",
+   "name": "TOM LOW",
+   "from": "synth",
+   "file": "tom_low.wav",
+   "rate": 22050,
+   "secs": 0.6,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "TOM MID",
+   "from": "synth",
+   "file": "tom_mid.wav",
+   "rate": 22050,
+   "secs": 0.55,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "TOM HIGH",
+   "from": "synth",
+   "file": "tom_high.wav",
+   "rate": 22050,
+   "secs": 0.45,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "CONGA HI",
+   "from": "synth",
+   "file": "conga_hi.wav",
+   "rate": 22050,
+   "secs": 0.35,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "CONGA LO",
+   "from": "synth",
+   "file": "conga_lo.wav",
+   "rate": 22050,
+   "secs": 0.45,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "BONGO HI",
+   "from": "synth",
+   "file": "bongo_hi.wav",
+   "rate": 22050,
+   "secs": 0.25,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "BONGO LO",
+   "from": "synth",
+   "file": "bongo_lo.wav",
+   "rate": 22050,
+   "secs": 0.28,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "TIMBALE",
+   "from": "synth",
+   "file": "timbale.wav",
+   "rate": 22050,
+   "secs": 0.3,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "CLAVES",
+   "from": "synth",
+   "file": "claves.wav",
+   "rate": 22050,
+   "secs": 0.15,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "BLOCK HI",
+   "from": "synth",
+   "file": "block_hi.wav",
+   "rate": 22050,
+   "secs": 0.14,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "BLOCK LO",
+   "from": "synth",
+   "file": "block_lo.wav",
+   "rate": 22050,
+   "secs": 0.16,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "TRIANGLE",
+   "from": "synth",
+   "file": "triangle.wav",
+   "rate": 22050,
+   "secs": 0.5,
+   "drum": 1,
+   "tail": 0.08
+  },
+  {
+   "cat": "DRUMS",
+   "name": "SHAKER",
+   "from": "synth",
+   "file": "shaker.wav",
+   "rate": 22050,
+   "secs": 0.2,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "CABASA",
+   "from": "synth",
+   "file": "cabasa.wav",
+   "rate": 22050,
+   "secs": 0.14,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "TAMBOURINE",
+   "from": "synth",
+   "file": "tambourine.wav",
+   "rate": 22050,
+   "secs": 0.34,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "MARACAS",
+   "from": "synth",
+   "file": "maracas.wav",
+   "rate": 22050,
+   "secs": 0.16,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "AGOGO",
+   "from": "synth",
+   "file": "agogo.wav",
+   "rate": 22050,
+   "secs": 0.5,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "GUIRO",
+   "from": "synth",
+   "file": "guiro.wav",
+   "rate": 22050,
+   "secs": 0.32,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "FINGER SNAP",
+   "from": "synth",
+   "file": "finger_snap.wav",
+   "rate": 22050,
+   "secs": 0.12,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "CHIME",
+   "from": "synth",
+   "file": "chime.wav",
+   "rate": 22050,
+   "secs": 0.55,
+   "drum": 1,
+   "tail": 0.08
+  },
+  {
+   "cat": "DRUMS",
+   "name": "WATER DROP",
+   "from": "synth",
+   "file": "water_drop.wav",
+   "rate": 22050,
+   "secs": 0.35,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "BAMBOO",
+   "from": "synth",
+   "file": "bamboo.wav",
+   "rate": 22050,
+   "secs": 0.3,
+   "drum": 1
+  },
+  {
+   "cat": "BASS",
+   "name": "FAT SAW",
+   "from": "synth",
+   "file": "fat_saw.wav",
+   "rate": 22050,
+   "hz": 65.0,
+   "loop": [
+    0.14,
+    0.2
+   ]
+  },
+  {
+   "cat": "BASS",
+   "name": "REESE",
+   "from": "synth",
+   "file": "reese.wav",
+   "rate": 22050,
+   "hz": 65.0,
+   "loop": [
+    0.14,
+    0.2
+   ]
+  },
+  {
+   "cat": "BASS",
+   "name": "SQR FAT",
+   "from": "synth",
+   "file": "sqr_fat.wav",
+   "rate": 22050,
+   "hz": 65.0,
+   "loop": [
+    0.14,
+    0.2
+   ]
+  },
+  {
+   "cat": "BASS",
+   "name": "PSY ROLL",
+   "from": "synth",
+   "file": "psy_roll.wav",
+   "rate": 22050,
+   "hz": 65.0,
+   "secs": 0.2
+  },
+  {
+   "cat": "BASS",
+   "name": "SUB 808",
+   "from": "synth",
+   "file": "sub_808.wav",
+   "rate": 22050,
+   "hz": 65.0,
+   "secs": 0.5
+  },
+  {
+   "cat": "BASS",
+   "name": "ACID 303",
+   "from": "synth",
+   "file": "acid_303.wav",
+   "rate": 22050,
+   "hz": 65.0,
+   "secs": 0.28
+  }
+ ]
+}

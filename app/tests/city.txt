@@ -1,0 +1,280 @@
+# STACK in the host simulator: the mushroom view (the city view till 4.10, a face in 4.11; the tracks' levels as
+# equalizers, the caps' rainbow turning with the master).
+#   app/build/host/stack_host app/tests/city.txt app/build/host
+master 4096
+wait 2200
+# a pattern: the kick on four steps of track 1
+tap SEQ
+wait 40
+key w0 down 100
+wait 20
+key w0 up
+key w4 down 100
+wait 20
+key w4 up
+key w8 down 100
+wait 20
+key w8 up
+key w12 down 100
+wait 20
+key w12 up
+wait 40
+tap SEQ
+wait 40
+# --- which lamp a track's sound lights: 0 KICK, 1 SNARE, 2 HI-HAT, 3 BASS, 4 MELODY, 5 SOUND, -1 none
+expect city_grp 0
+turn ALGO 1
+wait 40
+expect city_grp 1
+turn ALGO 1
+wait 40
+expect city_grp 2
+turn ALGO 1
+wait 40
+expect city_grp 3
+turn ALGO 1
+wait 40
+expect city_grp 4
+turn ALGO 1
+wait 40
+expect city_grp 3
+turn ALGO 1
+wait 40
+# (track 5 starts on the PIANO, KEYS: MELODY; track 6 on SQR BASS in Drum X: the BASS lamp, as track 4)
+# track 7, EMPTY: none. Then down the list: a tom with the kick, a clap and a rim with the snare, an open hat, a crash
+# and a ride with the hi-hat, a cowbell and a hand drum with SOUND
+expect city_grp -1
+turn PRESET 7
+wait 60
+expect sound 7
+expect city_grp 0
+turn PRESET 2
+wait 40
+expect sound 9
+expect city_grp 2
+turn PRESET 3
+wait 40
+expect sound 12
+expect city_grp 1
+turn PRESET 2
+wait 40
+expect sound 14
+expect city_grp 5
+turn PRESET 1
+wait 40
+expect city_grp 1
+turn PRESET 6
+wait 40
+expect sound 21
+expect city_grp 5
+turn PRESET -15
+wait 60
+expect sound 6
+expect city_grp 2
+# Drum X's own drums by their names: a kick with the kick, a snare, a finger snap and the clap with the snare, a
+# cymbal (SPLASH) with the hi-hat, the claves (CLA, but not a CLAP) with SOUND
+turn PRESET 16
+wait 80
+expect sound 22
+expect city_grp 0
+turn PRESET 7
+wait 60
+expect sound 29
+expect city_grp 1
+turn PRESET 14
+wait 60
+expect sound 43
+expect city_grp 2
+turn PRESET 10
+wait 60
+expect sound 53
+expect city_grp 5
+turn PRESET 10
+wait 60
+expect sound 63
+expect city_grp 1
+# the PIANO (KEYS) is MELODY; the bass list is BASS; a hand drum is SOUND (0.07: the single cycles are gone)
+turn PRESET 20
+wait 80
+expect sound 83
+expect city_grp 4
+turn PRESET -15
+wait 60
+expect sound 68
+expect city_grp 3
+turn PRESET -20
+wait 60
+expect sound 48
+expect city_grp 5
+turn PRESET -49
+wait 120
+expect sound 0
+expect city_grp -1
+turn ALGO -6
+wait 60
+expect track 1
+# --- it never comes by itself (since 4.03): stopped, or playing with nothing touched for a minute
+wait 12000
+expect city 0
+tap PLAY
+wait 60000
+expect city 0
+# HOME held half a second opens it, playing
+press HOME
+wait 300
+expect city 0
+wait 400
+expect city >0
+release HOME
+wait 600
+expect city 4
+wait 100
+# the kick's lamp (the nearest pole) shows it, and flashed white at its hits; the snare's is dark (no snare plays)
+expect city_g0 >50
+expect city_g1 0
+expect city_flashes >0
+# the kerbs' lights, left and right, run out with the master (the kick is in the middle: the same both sides)
+expect city_el >3
+expect city_er >3
+# the rainbow turns while the kick sounds
+expect city_glow >0
+wait 600
+expect city_phase >0
+shot city_playing.png
+# the keys play on under it, and do not close it
+turn ALGO 0
+key w4 down 100
+wait 100
+expect city 4
+key w4 up
+wait 100
+# it stays as long as nothing is touched
+wait 20000
+expect city 4
+# a knob closes it and changes nothing: PITCH stays 0
+expect pitch 0
+turn K1 5
+wait 40
+expect city 0
+expect pitch 0
+shot city_closed.png
+# the next turn works as always
+wait 400
+turn K1 2
+wait 40
+expect pitch 2
+turn K1 -2
+wait 40
+# again; a button closes it and does nothing else: PLAY does not stop the pattern, FX opens no page
+press HOME
+wait 700
+release HOME
+wait 600
+expect city 4
+tap PLAY
+wait 40
+expect city 0
+expect playing 1
+press HOME
+wait 700
+release HOME
+wait 600
+expect city 4
+tap FX
+wait 40
+expect city 0
+expect page 0
+# OCT+ (it acts when let go) does not move the octave either
+press HOME
+wait 700
+release HOME
+wait 600
+expect city 4
+tap OCT+
+wait 40
+expect city 0
+expect octave 0
+# closed, it stays away
+wait 15000
+expect city 0
+# --- the looper: a loop plays; in the view track 8's sign is the looper's
+tap REC
+wait 1200
+tap REC
+wait 1000
+expect loop_layers 1
+press HOME
+wait 700
+release HOME
+wait 600
+expect city 4
+wait 1000
+shot city_looper.png
+# REC is the one button that closes it AND counts: a layer is recorded from that press
+press REC
+wait 30
+expect city 0
+expect loop_state 2
+release REC
+wait 30
+expect loop_state 2
+tap REC
+wait 100
+expect loop_state 0
+expect loop_layers 2
+tap PLAY
+wait 200
+expect playing 0
+# --- HOME held: it opens at any time, stopped too, over any page; a touch closes it
+press HOME
+wait 300
+expect city 0
+wait 400
+expect city >0
+release HOME
+wait 600
+expect city 4
+# stopped and silent: every lamp dark, no light along the kerbs
+wait 1500
+expect city_g0 0
+expect city_el 0
+expect city_er 0
+# silent: the rainbow stands still
+expect city_glow 0
+shot city_stopped.png
+# a key played under it: its group's lamp lights (track 1, the kick)
+key w4 down 100
+wait 100
+expect city_g0 >50
+expect city_el >0
+key w4 up
+wait 100
+expect city 4
+wait 3000
+expect city 4
+tap ENV
+wait 40
+expect city 0
+expect page 0
+tap ENV
+wait 40
+expect page 3
+press HOME
+wait 700
+release HOME
+wait 500
+expect city 4
+key w4 down 100
+wait 40
+expect city 0
+key w4 up
+expect page 3
+tap ENV
+wait 40
+# HOME tapped: nothing but a word
+tap HOME
+wait 40
+expect city 0
+expect lim_clips 0
+expect store_writes 0
+expect bench_city >0

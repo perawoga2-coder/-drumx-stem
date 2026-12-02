@@ -1,0 +1,142 @@
+# Drum X in the host simulator: the four pattern slots. SEQ held 5 s is the slot mode; KNOB 4 turns the slot; the
+# change comes at the next bar while it plays, at once when stopped; SAVE keeps all four; a clear empties them.
+#   app/build/host/drumx_host app/tests/slots.txt app/build/host
+master 4096
+wait 2200
+expect slot 1
+expect slot_mode 0
+# --- slot 1: step 1 of track 1
+tap SEQ
+wait 40
+key w0 down 100
+wait 20
+key w0 up
+wait 40
+expect step1 60
+# --- SEQ held 4 s is no mode; held 5 s it is (the first press and the second close and open the step page)
+press SEQ
+wait 4000
+expect slot_mode 0
+release SEQ
+wait 40
+press SEQ
+wait 5100
+expect slot_mode 1
+shot slot_mode.png
+release SEQ
+wait 40
+# --- stopped: KNOB 4 changes the slot at once, to an empty pattern
+turn K4 1
+wait 40
+expect slot 2
+expect slot_req 0
+expect step1 0
+# the pattern slot 2 is its own: step 4 of track 1
+tap SEQ
+wait 40
+expect slot_mode 0
+tap SEQ
+wait 40
+key w3 down 100
+wait 20
+key w3 up
+wait 40
+expect step4 60
+# --- back to slot 1 by the mode: its step 1 is there, slot 2's step 4 is not
+press SEQ
+wait 5100
+release SEQ
+wait 40
+expect slot_mode 1
+turn K4 -1
+wait 40
+expect slot 1
+expect step1 60
+expect step4 0
+# KNOB 4 stops at the ends: 1 and 4
+turn K4 -3
+wait 40
+expect slot 1
+turn K4 9
+wait 40
+expect slot 4
+turn K4 -1
+wait 40
+expect slot 3
+turn K4 -2
+wait 40
+expect slot 1
+# --- SAVE keeps all four slots; a restart is in slot 1 with the others where they were
+tap SAVE
+wait 300
+expect store_writes 1
+reboot
+wait 2200
+expect slot 1
+tap SEQ
+wait 40
+expect step1 60
+expect step4 0
+press SEQ
+wait 5100
+release SEQ
+wait 40
+turn K4 1
+wait 40
+expect slot 2
+expect step1 0
+expect step4 60
+turn K4 1
+wait 40
+expect slot 3
+expect step1 0
+expect step4 0
+turn K4 -2
+wait 40
+expect slot 1
+# --- playing: the change is asked for, and comes at the next bar (2 s at 120 BPM), from the first page
+tap PLAY
+wait 300
+turn K4 2
+wait 40
+expect slot 1
+expect slot_req 3
+wait 2600
+expect slot 3
+expect slot_req 0
+# asked for and taken back before the bar: no change
+turn K4 1
+wait 40
+expect slot_req 4
+turn K4 -1
+wait 40
+expect slot_req 0
+wait 2600
+expect slot 3
+tap PLAY
+wait 200
+# a page button ends the mode
+expect slot_mode 1
+tap ENV
+wait 40
+expect slot_mode 0
+# --- SAVE held 2 s clears the song and its slots: a restart is in slot 1, all empty
+press SAVE
+wait 2300
+release SAVE
+wait 300
+expect slot 1
+expect step1 0
+reboot
+wait 2200
+tap SEQ
+wait 40
+expect step1 0
+press SEQ
+wait 5100
+release SEQ
+wait 40
+turn K4 1
+wait 40
+expect slot 2
+expect step4 0

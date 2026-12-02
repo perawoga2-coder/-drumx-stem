@@ -1,0 +1,824 @@
+# STACK in the host simulator: the effects' page (FX). Two slots a track; each an effect and one knob.
+#   app/build/host/stack_host app/tests/fx.txt app/build/host
+master 4096
+wait 2200
+turn ALGO 4
+wait 30
+expect track 5
+expect sound 83
+# FX opens the page and goes back; SEQ from it goes to the steps
+tap FX
+wait 60
+expect page 2
+shot fx_off.png
+leds
+# FX twice: its page 2 (the EQ, 4.06), then back (in the 140 ms one press and a wait took before)
+press FX
+wait 38
+release FX
+wait 28
+press FX
+wait 38
+release FX
+wait 28
+expect page 0
+tap FX
+wait 60
+tap SEQ
+wait 60
+expect page 1
+tap FX
+wait 60
+expect page 2
+# the list stops at its ends: OFF .. RING MOD
+turn K1 -3
+wait 40
+expect fxa 0
+turn K1 30
+wait 40
+expect fxa 15
+turn K1 -30
+wait 40
+expect fxa 0
+# the knob stops at its ends; the middle is off (seven detents)
+turn K1 1
+wait 30
+expect fxa 1
+turn K2 3
+wait 30
+expect fxak 3
+expect fx_awake 0
+key 7 down 100
+wait 200
+key 7 up
+wait 400
+expect fx_awake 0
+turn K2 90
+wait 30
+expect fxak 53
+turn K2 -200
+wait 30
+expect fxak -53
+turn K2 53
+wait 30
+expect fxak 0
+# slot B is the track's own too, and another track has its own
+turn K3 3
+turn K4 -20
+wait 30
+expect fxb 3
+expect fxbk -20
+turn ALGO -1
+wait 30
+expect track 4
+expect fxa 0
+expect fxb 0
+expect fxbk 0
+turn ALGO 1
+wait 30
+expect fxa 1
+expect fxb 3
+turn K3 -3
+turn K4 20
+wait 30
+expect fxb 0
+# (up to 4.03 REC was pressed here, stopped, and did nothing; since 4.04 it starts the transport and a take: looper.txt)
+wait 80
+wait 40
+expect loop_own 0
+expect fxa 1
+turn K1 -1
+wait 40
+expect fxa 0
+wav fx_dry.wav
+key 7 down 100
+wait 380
+key 7 up
+wait 120
+key 11 down 100
+wait 380
+key 11 up
+wait 120
+key 14 down 100
+wait 380
+key 14 up
+wait 120
+wait 2500
+wavstop
+# every effect at both ends: three notes of the PIANO, then its tail. Nothing clips; the limiter holds it
+turn K1 1
+wait 40
+expect fxa 1
+turn K2 -53
+wait 60
+expect fxak -53
+wav fx_delay_left.wav
+key 7 down 100
+wait 380
+key 7 up
+wait 120
+key 11 down 100
+wait 380
+key 11 up
+wait 120
+key 14 down 100
+wait 380
+key 14 up
+wait 120
+wait 2500
+wavstop
+expect lim_clips 0
+expect lim_peak <900
+turn K2 53
+wait 60
+expect fxak 0
+wait 3500
+turn K2 53
+wait 60
+expect fxak 53
+shot fx_delay_right.png
+wav fx_delay_right.wav
+key 7 down 100
+wait 380
+key 7 up
+wait 120
+key 11 down 100
+wait 380
+key 11 up
+wait 120
+key 14 down 100
+wait 380
+key 14 up
+wait 120
+wait 2500
+wavstop
+expect lim_clips 0
+expect lim_peak <900
+turn K2 -53
+wait 60
+expect fxak 0
+wait 3500
+turn K1 1
+wait 40
+expect fxa 2
+turn K2 -53
+wait 60
+expect fxak -53
+wav fx_echo_left.wav
+key 7 down 100
+wait 380
+key 7 up
+wait 120
+key 11 down 100
+wait 380
+key 11 up
+wait 120
+key 14 down 100
+wait 380
+key 14 up
+wait 120
+wait 2500
+wavstop
+expect lim_clips 0
+expect lim_peak <900
+turn K2 53
+wait 60
+expect fxak 0
+wait 3500
+turn K2 53
+wait 60
+expect fxak 53
+wav fx_echo_right.wav
+key 7 down 100
+wait 380
+key 7 up
+wait 120
+key 11 down 100
+wait 380
+key 11 up
+wait 120
+key 14 down 100
+wait 380
+key 14 up
+wait 120
+wait 2500
+wavstop
+expect lim_clips 0
+expect lim_peak <900
+turn K2 -53
+wait 60
+expect fxak 0
+wait 3500
+turn K1 1
+wait 40
+expect fxa 3
+turn K2 -53
+wait 60
+expect fxak -53
+wav fx_reverb_left.wav
+key 7 down 100
+wait 380
+key 7 up
+wait 120
+key 11 down 100
+wait 380
+key 11 up
+wait 120
+key 14 down 100
+wait 380
+key 14 up
+wait 120
+wait 2500
+wavstop
+expect lim_clips 0
+expect lim_peak <900
+turn K2 53
+wait 60
+expect fxak 0
+wait 3500
+turn K2 53
+wait 60
+expect fxak 53
+wav fx_reverb_right.wav
+key 7 down 100
+wait 380
+key 7 up
+wait 120
+key 11 down 100
+wait 380
+key 11 up
+wait 120
+key 14 down 100
+wait 380
+key 14 up
+wait 120
+wait 2500
+wavstop
+expect lim_clips 0
+expect lim_peak <900
+turn K2 -53
+wait 60
+expect fxak 0
+wait 3500
+turn K1 1
+wait 40
+expect fxa 4
+turn K2 -53
+wait 60
+expect fxak -53
+wav fx_tape_left.wav
+key 7 down 100
+wait 380
+key 7 up
+wait 120
+key 11 down 100
+wait 380
+key 11 up
+wait 120
+key 14 down 100
+wait 380
+key 14 up
+wait 120
+wait 2500
+wavstop
+expect lim_clips 0
+expect lim_peak <900
+turn K2 53
+wait 60
+expect fxak 0
+wait 3500
+turn K2 53
+wait 60
+expect fxak 53
+wav fx_tape_right.wav
+key 7 down 100
+wait 380
+key 7 up
+wait 120
+key 11 down 100
+wait 380
+key 11 up
+wait 120
+key 14 down 100
+wait 380
+key 14 up
+wait 120
+wait 2500
+wavstop
+expect lim_clips 0
+expect lim_peak <900
+turn K2 -53
+wait 60
+expect fxak 0
+wait 3500
+turn K1 1
+wait 40
+expect fxa 5
+turn K2 -53
+wait 60
+expect fxak -53
+wav fx_robot_left.wav
+key 7 down 100
+wait 380
+key 7 up
+wait 120
+key 11 down 100
+wait 380
+key 11 up
+wait 120
+key 14 down 100
+wait 380
+key 14 up
+wait 120
+wait 2500
+wavstop
+expect lim_clips 0
+expect lim_peak <900
+turn K2 53
+wait 60
+expect fxak 0
+wait 3500
+turn K2 53
+wait 60
+expect fxak 53
+wav fx_robot_right.wav
+key 7 down 100
+wait 380
+key 7 up
+wait 120
+key 11 down 100
+wait 380
+key 11 up
+wait 120
+key 14 down 100
+wait 380
+key 14 up
+wait 120
+wait 2500
+wavstop
+expect lim_clips 0
+expect lim_peak <900
+turn K2 -53
+wait 60
+expect fxak 0
+wait 3500
+turn K1 1
+wait 40
+expect fxa 6
+turn K2 -53
+wait 60
+expect fxak -53
+wav fx_flanger_left.wav
+key 7 down 100
+wait 380
+key 7 up
+wait 120
+key 11 down 100
+wait 380
+key 11 up
+wait 120
+key 14 down 100
+wait 380
+key 14 up
+wait 120
+wait 2500
+wavstop
+expect lim_clips 0
+expect lim_peak <900
+turn K2 53
+wait 60
+expect fxak 0
+wait 3500
+turn K2 53
+wait 60
+expect fxak 53
+wav fx_flanger_right.wav
+key 7 down 100
+wait 380
+key 7 up
+wait 120
+key 11 down 100
+wait 380
+key 11 up
+wait 120
+key 14 down 100
+wait 380
+key 14 up
+wait 120
+wait 2500
+wavstop
+expect lim_clips 0
+expect lim_peak <900
+turn K2 -53
+wait 60
+expect fxak 0
+wait 3500
+turn K1 1
+wait 40
+expect fxa 7
+turn K2 -53
+wait 60
+expect fxak -53
+shot fx_overdrive_left.png
+wav fx_overdrive_left.wav
+key 7 down 100
+wait 380
+key 7 up
+wait 120
+key 11 down 100
+wait 380
+key 11 up
+wait 120
+key 14 down 100
+wait 380
+key 14 up
+wait 120
+wait 2500
+wavstop
+expect lim_clips 0
+expect lim_peak <900
+turn K2 53
+wait 60
+expect fxak 0
+wait 3500
+turn K2 53
+wait 60
+expect fxak 53
+wav fx_overdrive_right.wav
+key 7 down 100
+wait 380
+key 7 up
+wait 120
+key 11 down 100
+wait 380
+key 11 up
+wait 120
+key 14 down 100
+wait 380
+key 14 up
+wait 120
+wait 2500
+wavstop
+expect lim_clips 0
+expect lim_peak <900
+turn K2 -53
+wait 60
+expect fxak 0
+wait 3500
+turn K1 1
+wait 40
+expect fxa 8
+turn K2 -53
+wait 60
+expect fxak -53
+wav fx_chorus_left.wav
+key 7 down 100
+wait 380
+key 7 up
+wait 120
+key 11 down 100
+wait 380
+key 11 up
+wait 120
+key 14 down 100
+wait 380
+key 14 up
+wait 120
+wait 2500
+wavstop
+expect lim_clips 0
+expect lim_peak <900
+turn K2 53
+wait 60
+expect fxak 0
+wait 3500
+turn K2 53
+wait 60
+expect fxak 53
+wav fx_chorus_right.wav
+key 7 down 100
+wait 380
+key 7 up
+wait 120
+key 11 down 100
+wait 380
+key 11 up
+wait 120
+key 14 down 100
+wait 380
+key 14 up
+wait 120
+wait 2500
+wavstop
+expect lim_clips 0
+expect lim_peak <900
+turn K2 -53
+wait 60
+expect fxak 0
+wait 3500
+turn K1 1
+wait 40
+expect fxa 9
+turn K2 -53
+wait 60
+expect fxak -53
+wav fx_lofi_left.wav
+key 7 down 100
+wait 380
+key 7 up
+wait 120
+key 11 down 100
+wait 380
+key 11 up
+wait 120
+key 14 down 100
+wait 380
+key 14 up
+wait 120
+wait 2500
+wavstop
+expect lim_clips 0
+expect lim_peak <900
+turn K2 53
+wait 60
+expect fxak 0
+wait 3500
+turn K2 53
+wait 60
+expect fxak 53
+wav fx_lofi_right.wav
+key 7 down 100
+wait 380
+key 7 up
+wait 120
+key 11 down 100
+wait 380
+key 11 up
+wait 120
+key 14 down 100
+wait 380
+key 14 up
+wait 120
+wait 2500
+wavstop
+expect lim_clips 0
+expect lim_peak <900
+turn K2 -53
+wait 60
+expect fxak 0
+wait 3500
+# once the knob is back in the middle and the tails are gone, no bus runs
+wait 12000
+expect fx_awake 0
+# two effects at once on a track, and effects on drums while the steps play
+turn K1 -9
+wait 30
+turn K1 3
+turn K2 53
+turn K3 8
+turn K4 -40
+wait 60
+expect fxa 3
+expect fxb 8
+shot fx_two.png
+turn ALGO -4
+wait 30
+expect track 1
+turn K1 2
+turn K2 40
+turn K3 7
+turn K4 53
+wait 30
+tap SEQ
+wait 60
+tapkey w0
+tapkey w4
+tapkey w8
+tapkey w10
+tapkey w12
+tap SEQ
+wait 60
+wav fx_drums_echo_fuzz.wav
+tap PLAY
+wait 4000
+tap PLAY
+wait 3000
+wavstop
+expect lim_clips 0
+# TAPE SPEED to the far left stops the tape: silence while it is there, the sound again when it comes back
+tap FX
+wait 60
+turn ALGO 4
+wait 30
+turn K1 -3
+turn K3 -8
+wait 30
+turn K1 4
+turn K2 53
+turn K2 -106
+wait 2000
+expect fxa 4
+expect fxak -53
+turn K2 53
+wait 1500
+expect fxak 0
+# the tape stopped by hand while a note sounds: the knob turned to the far left in steps
+turn PRESET -14
+wait 60
+expect sound 69
+wav fx_tape_stop_by_hand.wav
+key 7 down 100
+wait 500
+turn K2 -14
+wait 150
+turn K2 -10
+wait 150
+turn K2 -10
+wait 150
+turn K2 -10
+wait 150
+turn K2 -9
+wait 900
+key 7 up
+wait 300
+wavstop
+expect fxak -53
+turn PRESET 14
+wait 60
+expect sound 83
+# and with the tape stopped a key gives nothing
+wav fx_tape_stopped.wav
+peakreset
+key 7 down 100
+wait 500
+key 7 up
+wait 300
+wavstop
+expect peak_db_max -40
+turn K2 53
+wait 800
+# --- 4.06: FX page 2, the EQ. FX once: page 1 (the effects, open here); again: page 2 (the EQ); again: back.
+# Track 8, SUB BASS
+turn ALGO 8
+wait 40
+expect track 8
+expect sound 0
+turn PRESET 67
+wait 60
+expect sound 67
+expect page 2
+tap FX
+wait 40
+expect page 9
+tap FX
+wait 40
+expect page 0
+# (DECAY 0: the bass lets go at once, nothing of one note under the next)
+turn K3 -100 20
+wait 40
+expect decay 0
+tap FX
+wait 40
+expect page 2
+tap FX
+wait 40
+expect page 9
+expect eq1 0
+expect eq2 0
+expect eq3 0
+expect eq4 0
+shot fx_eq_flat.png
+tap OCT-
+wait 40
+expect octave -1
+# all four at 0: no EQ at all (no band runs: the track is bit for bit as before 4.06)
+expect eq_runs >-1
+wav fx_eq_flat.wav
+peakreset
+key w0 down 100
+wait 600
+key w0 up
+wait 400
+wavstop
+expect eq_runs 0
+expect peak_db_min -18
+expect peak_db_max -17
+# the knobs stop at their ends: LOW, MID and HIGH -15 .. +6 dB; MID FREQ 157 Hz .. 6.3 kHz (1 kHz in the middle)
+turn K1 -30 20
+expect eq1 -15
+turn K1 30 20
+expect eq1 6
+turn K1 -6 20
+expect eq1 0
+turn K2 -30 20
+expect eq2 -15
+turn K2 30 20
+expect eq2 6
+turn K2 -6 20
+expect eq2 0
+turn K3 -40 20
+expect eq3 -16
+turn K3 40 20
+expect eq3 16
+turn K3 -16 20
+expect eq3 0
+turn K4 -30 20
+expect eq4 -15
+turn K4 30 20
+expect eq4 6
+turn K4 -6 20
+expect eq4 0
+wait 1000
+expect eq_runs >-1
+# LOW -15 dB (a shelf under 150 Hz): the sub bass at F2 (87 Hz) about 10 dB lower
+turn K1 -15 20
+wait 40
+expect eq1 -15
+shot fx_eq_low.png
+wav fx_eq_low.wav
+peakreset
+key w0 down 100
+wait 600
+key w0 up
+wait 400
+wavstop
+expect eq_runs >0
+expect peak_db_max -25
+# MID +6 dB at 157 Hz (the bass's F2 is 87 Hz, its harmonics above): louder than flat
+turn K1 15 20
+turn K2 6 20
+turn K3 -16 20
+wait 40
+expect eq1 0
+expect eq2 6
+expect eq3 -16
+shot fx_eq_mid.png
+peakreset
+key w0 down 100
+wait 600
+key w0 up
+wait 400
+expect peak_db_min -15
+# HIGH -15 dB (a shelf over 5 kHz) on HAT ROCK: its peak lower
+turn K2 -6 20
+turn K3 16 20
+turn PRESET -64
+wait 60
+expect sound 3
+peakreset
+key w0 down 100
+wait 300
+key w0 up
+wait 300
+expect peak_db_min -18.4
+turn K4 -15 20
+wait 40
+expect eq4 -15
+peakreset
+key w0 down 100
+wait 300
+key w0 up
+wait 300
+expect peak_db_max -19
+# back at 0: no band runs again (every WAV of the other tests is bit for bit 4.05's)
+turn K4 15 20
+turn PRESET 64
+wait 1000
+expect eq4 0
+expect sound 67
+expect eq_runs >-1
+peakreset
+key w0 down 100
+wait 600
+key w0 up
+wait 400
+expect eq_runs 0
+expect peak_db_min -18
+expect peak_db_max -17
+# (the manual's picture: a little of each)
+spin K1 -4
+spin K2 3
+spin K3 -3
+spin K4 2
+wait 40
+shot fx_eq.png
+spin K1 4
+spin K2 -3
+spin K3 3
+spin K4 -2
+wait 40
+expect eq1 0
+expect eq2 0
+expect eq3 0
+expect eq4 0
+# FX again: back to the tracks
+tap FX
+wait 40
+expect page 0
+tap OCT+
+wait 40
+expect lim_clips 0
+expect bench_fx >0
+expect bench_mid >0
+expect lim_clips 0
+expect store_writes 0

@@ -1,0 +1,19 @@
+# The Firmware Hub's shared build (as STACK's): on a version tag (v*) GitHub builds Drum X from this source, attests
+# the .fwsc and makes the release. Release: on GitHub's site, Releases > Draft a new release > a new tag (v0.08-beta)
+# on the branch ccr-drumx-stem.
+name: release
+on:
+  push:
+    tags: ["v*"]
+  release:                   # a release made on GitHub's site (a new tag there) builds it too
+    types: [published]
+jobs:
+  build:
+    uses: zvenson/fm1-build/.github/workflows/build.yml@v1
+    permissions:
+      contents: write        # the release
+      id-token: write        # the signing certificate
+      attestations: write    # the attestation
+    with:
+      build: ./build.sh --release "${GITHUB_REF_NAME#v}"
+      packages: app/build/*.fwsc

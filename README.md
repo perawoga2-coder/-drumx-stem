@@ -1,29 +1,10 @@
-# Drumx stem
+# Drumx stem for the M-VAVE FM-1
 
-Custom drum machine firmware for the M-VAVE FM-1.  
-Built on STACK architecture. Written fresh — MPL-2.0.
+A test build. Eight tracks, each with one sound from a single list; the keys play the selected track.
 
-## Files
+    base/tools/build.py app --host                         # the simulator (any C compiler)
+    app/build/host/stack_host app/tests/basic.txt app/build/host
+    base/tools/setup_toolchain.sh                          # JieLi's toolchain and three SDK files (needs their hosts)
+    base/tools/build.py app --release "$(cat VERSION)"     # app/build/stack-VERSION.fwsc (the version is the file VERSION)
 
-| File | Contents |
-|------|----------|
-| `1-CORE.md` | Architecture, engines, sequencer, buttons, memory map |
-| `2-DEV.md` | Development rounds, C file structure, audio pipeline |
-| `3-NEXT.md` | Future features, sound sources, Burger app integration |
-
-## What is Drum X?
-
-An 8-track drum machine firmware with:
-- 6 drum synth engines (Analog, FM, Noise, Physical, Sample, Texture)
-- 64-step sequencer with parameter locks
-- 4 pattern slots per song
-- Hi-hat helper (DnB/Techno/Psy/Free)
-- SQR BASS on track 8
-- Full FX (reverb, delay, drive, compressor)
-- USB mother/slave link
-- BPM presets for Psytrance, Hard Techno, DnB, Dark Ambient
-- Web editor for samples and kits
-
-## License
-
-MPL-2.0
+See `LICENSING.md`, `CREDITS.md` and `app/SOUNDS.md`. `base/` is fm1-base (`BASE_COMMITS.txt`), unchanged.

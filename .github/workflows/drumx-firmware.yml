@@ -1,0 +1,98 @@
+name: Drum X firmware
+
+# Builds the Drum X .fwsc on GitHub (the JieLi toolchain downloads only work here, not in the working session).
+# fm1-base is fetched at the pinned commit in BASE_COMMITS.txt (line 1), with its felucca-bsp submodule (line 2).
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: fm1-base (pinned)
+        run: |
+          BASE=$(sed -n 1p BASE_COMMITS.txt)
+          BSP=$(sed -n 2p BASE_COMMITS.txt)
+          git clone -q https://github.com/charlesvestal/fm1-base base
+          git -C base checkout -q "$BASE"
+          git -C base submodule update --init -q
+          git -C base/bsp checkout -q "$BSP"
+          git -C base log -1 --format='fm1-base %H'
+          git -C base/bsp log -1 --format='felucca-bsp %H'
+
+      - name: Toolchain (JieLi clang, AC79 SDK files, Python, screen reader)
+        run: |
+          for i in 1 2 3; do sh base/tools/setup_toolchain.sh --only uv,python,jieli,ac79-sdk,fm1-reader && break; sleep 30; done
+
+      - uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: 3.1.74
+
+      - name: Simulator tests
+        run: |
+          base/.venv/bin/python base/tools/build.py app --host
+          for f in app/tests/*.txt; do
+            echo "== $f"
+            app/build/host/drumx_host "$f" app/build/host
+          done
+          python3 tools/mirror_check.py app/build/host      # FM Monitor: the stream decoded as the app does, against the simulator's screen
+
+      - name: Build (the device image; fails if it does not fit)
+        id: b
+        run: |
+          VER=$(tr -d ' \r\n' < VERSION)   # the version is VERSION, nowhere else
+          echo "ver=$VER" >> "$GITHUB_OUTPUT"
+          set -o pipefail
+          base/.venv/bin/python base/tools/build.py app --release "$VER" 2>&1 | tee build.log
+          ls -la app/build/
+          grep -iE "size|bytes|free|margin|pool" build.log || true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: drumx-${{ steps.b.outputs.ver }}
+          path: |
+            app/build/*.fwsc
+            app/build/firmware.json
+            build.log
+
+      # The firmware in the browser (the web emulator) and the web installer: tools/build.py --web, then make_site.py.
+      # The site is also kept as a plain artifact, in case Pages refuses this branch.
+      - name: Web emulator and installer site
+        run: |
+          base/.venv/bin/python base/tools/build.py app --web
+          base/.venv/bin/python base/tools/make_site.py app "app/build/drumx-${{ steps.b.outputs.ver }}.fwsc" "${{ steps.b.outputs.ver }}" site
+          ls site site/emu | head -40
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: drumx-site-${{ steps.b.outputs.ver }}
+          path: site
+
+      - uses: actions/configure-pages@v5
+        continue-on-error: true
+        with:
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  pages:
+    needs: build
+    runs-on: ubuntu-22.04
+    continue-on-error: true
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
