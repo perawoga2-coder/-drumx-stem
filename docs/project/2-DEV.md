@@ -2,6 +2,9 @@
 > อ่านก่อนเริ่มงานทุกครั้ง อัปเดตท้ายทุกรอบ
 
 ## รุ่นล่าสุด
+- **0.12-beta: หน้าเปิดเครื่องขึ้น "DRUMX / STEM" ตัวใหญ่สีแดง สองบรรทัด (3 ธ.ค., เจ้าของสั่ง)** ตัวอักษร FONT_M (ใหญ่สุดที่มีในเครื่อง) แทนคำว่า STACK สีส้ม
+  - APP_NAME ยังเป็น "STACK": แอป Burger Studio อ่านจากข้อความ HELLO (docs/PROTOCOL.md) จึงไม่เปลี่ยน; หัวจอด้านบนทุกหน้ายังขึ้น "STACK" (ยังไม่ได้สั่ง)
+  - ตรวจแล้ว: 27 ชุดผ่าน + mirror_check ไม่มี FAIL; WAV ตรง 0.11 ทุกไฟล์ (94/94); ภาพหน้าจอจากตัวจำลองดูแล้ว
 - **0.11-beta: ชื่อของ Drumx stem เอง แยกจาก Drum X ชัดเจน (3 ธ.ค., เจ้าของสั่ง)**: ชื่อ build `drumx-stem` (ไฟล์ `drumx-stem-X.Y.fwsc`, ตัวจำลอง `drumx-stem_host`, หน้าติดตั้งขึ้นชื่อนี้), ชื่อเครื่องบน USB "DRUMX STEM FM-1", id ใน firmware.json `drumx-stem`, ชื่อ workflow "Drumx stem firmware"; เสียงและการใช้งานไม่เปลี่ยน
   - ตรวจแล้ว: 27 ชุดผ่าน + mirror_check ไม่มี FAIL; WAV ตรง 0.10 ทุกไฟล์ (94/94); dump.txt สร้างใหม่ (เลขรุ่น)
   - GitHub Pages: เจ้าของเปิดแล้ว + อนุญาตสาขา ccr-drumx-stem ใน environment github-pages (main ยังอยู่ในรายการ)

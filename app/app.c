@@ -3797,9 +3797,13 @@ static void cover_band(int32_t y0)
 static void draw_title(void)                 /* in the tracks' place; the keys, the knobs and the header work meanwhile */
 {
     const felucca_font_t *big = &FONT_M;         /* (4.15: FONT_L is not built in: its 20 KB went to the code) */
+    /* Drumx stem 0.12: its own name on the title, large and red, on two lines (the owner's). APP_NAME stays STACK's:
+     * the Burger Studio app reads it in HELLO (docs/PROTOCOL.md) */
+    static const char *const T1 = "DRUMX", *const T2 = "STEM";
     cv_begin(240, 80, C_BLACK);
     cover_band(0);
-    cv_text(116 + (124 - text_w(big, APP_NAME)) / 2, 40, big, APP_NAME, C_ORANGE);
+    cv_text(116 + (124 - text_w(big, T1)) / 2, 14, big, T1, RGB(255, 40, 40));
+    cv_text(116 + (124 - text_w(big, T2)) / 2, 44, big, T2, RGB(255, 40, 40));
     cv_blit(0, 28);
     cv_begin(240, 80, C_BLACK);
     cover_band(80);
