@@ -323,7 +323,7 @@
    "from": "ind",
    "file": "kick_wobble.wav",
    "rate": 22050,
-   "secs": 0.7,
+   "secs": 0.55,
    "drum": 1
   },
   {
@@ -341,7 +341,7 @@
    "from": "ind",
    "file": "metal_ring.wav",
    "rate": 22050,
-   "secs": 0.5,
+   "secs": 0.4,
    "drum": 1
   },
   {
@@ -377,7 +377,7 @@
    "from": "ind",
    "file": "kick_slam.wav",
    "rate": 22050,
-   "secs": 0.55,
+   "secs": 0.45,
    "drum": 1
   },
   {
@@ -395,7 +395,7 @@
    "from": "ind",
    "file": "rumble_tail.wav",
    "rate": 22050,
-   "secs": 0.7,
+   "secs": 0.5,
    "drum": 1
   },
   {
@@ -422,7 +422,7 @@
    "from": "ind",
    "file": "ride_glass.wav",
    "rate": 22050,
-   "secs": 0.55,
+   "secs": 0.4,
    "drum": 1
   },
   {

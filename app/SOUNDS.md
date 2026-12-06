@@ -1,12 +1,12 @@
 # Drumx stem: the built-in sounds
 
 Made by `tools/compose_sounds.py`. Sounds of Drum X 0.08-beta that fit psytrance, hard psychedelic ambient,
-techno and hard techno are kept bit for bit; Drumx stem's own kit is made by `tools/make_stem_kit.py` and its industrial kit (the last 15 sounds) by
-`tools/make_industrial_kit.py` (CC0 1.0, from scratch) and stored by `tools/make_sounds.py` from `tools/stem_sounds.json`. Every sound is audio only: no
+techno and hard techno are kept bit for bit; Drumx stem's own kit is made by `tools/make_stem_kit.py` (CC0 1.0,
+from scratch) and stored by `tools/make_sounds.py` from `tools/stem_sounds.json`. Every sound is audio only: no
 preset data and no code of another firmware. From Felucca only rendered audio is used, with credit: Felucca by
 Leo Kuroshita (Hügelton Instruments).
 
-75 sounds, 358.6 KiB (and 4404 B of decoder states): DRUMS 52, BASS 14, KEYS 2, PAD 3, FX 4.
+75 sounds, 351.0 KiB (and 4314 B of decoder states): DRUMS 52, BASS 14, KEYS 2, PAD 3, FX 4.
 Stored as IMA ADPCM (4 bits a sample) or, the single cycles, 16-bit PCM; mono. Every sound is brought to the same
 loudness (ITU-R BS.1770 K-weighting, the loudest 100 ms at -15.5 dB) with its own peak at -1.0 dBFS at most.
 
@@ -72,18 +72,18 @@ loudness (ITU-R BS.1770 K-weighting, the loudest 100 ms at -15.5 dB) with its ow
 | 58 | FX | ZAP | Drumx stem's own synthesized kit (tools/make_stem_kit.py) | CC0 1.0 | `zap.wav` | 22050 Hz | 0.30 s |
 | 59 | FX | GLITCH | Drumx stem's own synthesized kit (tools/make_stem_kit.py) | CC0 1.0 | `glitch.wav` | 22050 Hz | 0.18 s |
 | 60 | FX | SWEEP | Drumx stem's own synthesized kit (tools/make_stem_kit.py) | CC0 1.0 | `sweep.wav` | 22050 Hz | 1.16 s |
-| 61 | DRUMS | KICK WOBBLE | Drumx stem's industrial kit (tools/make_industrial_kit.py) | CC0 1.0 | `kick_wobble.wav` | 22050 Hz | 0.70 s |
-| 62 | DRUMS | KICK SLAM | Drumx stem's industrial kit (tools/make_industrial_kit.py) | CC0 1.0 | `kick_slam.wav` | 22050 Hz | 0.55 s |
+| 61 | DRUMS | KICK WOBBLE | Drumx stem's industrial kit (tools/make_industrial_kit.py) | CC0 1.0 | `kick_wobble.wav` | 22050 Hz | 0.55 s |
+| 62 | DRUMS | KICK SLAM | Drumx stem's industrial kit (tools/make_industrial_kit.py) | CC0 1.0 | `kick_slam.wav` | 22050 Hz | 0.45 s |
 | 63 | DRUMS | PSY THUMP | Drumx stem's industrial kit (tools/make_industrial_kit.py) | CC0 1.0 | `psy_thump.wav` | 22050 Hz | 0.30 s |
-| 64 | DRUMS | RUMBLE TAIL | Drumx stem's industrial kit (tools/make_industrial_kit.py) | CC0 1.0 | `rumble_tail.wav` | 22050 Hz | 0.70 s |
+| 64 | DRUMS | RUMBLE TAIL | Drumx stem's industrial kit (tools/make_industrial_kit.py) | CC0 1.0 | `rumble_tail.wav` | 22050 Hz | 0.50 s |
 | 65 | DRUMS | SNARE FM | Drumx stem's industrial kit (tools/make_industrial_kit.py) | CC0 1.0 | `snare_fm.wav` | 22050 Hz | 0.38 s |
 | 66 | DRUMS | SNARE CRUSH | Drumx stem's industrial kit (tools/make_industrial_kit.py) | CC0 1.0 | `snare_crush.wav` | 22050 Hz | 0.30 s |
 | 67 | DRUMS | CLAP RAZOR | Drumx stem's industrial kit (tools/make_industrial_kit.py) | CC0 1.0 | `clap_razor.wav` | 22050 Hz | 0.32 s |
 | 68 | DRUMS | HAT FLUTTER | Drumx stem's industrial kit (tools/make_industrial_kit.py) | CC0 1.0 | `hat_flutter.wav` | 22050 Hz | 0.16 s |
 | 69 | DRUMS | HAT SWIRL | Drumx stem's industrial kit (tools/make_industrial_kit.py) | CC0 1.0 | `hat_swirl.wav` | 22050 Hz | 0.42 s |
-| 70 | DRUMS | RIDE GLASS | Drumx stem's industrial kit (tools/make_industrial_kit.py) | CC0 1.0 | `ride_glass.wav` | 22050 Hz | 0.55 s |
+| 70 | DRUMS | RIDE GLASS | Drumx stem's industrial kit (tools/make_industrial_kit.py) | CC0 1.0 | `ride_glass.wav` | 22050 Hz | 0.40 s |
 | 71 | DRUMS | TOM GRIND | Drumx stem's industrial kit (tools/make_industrial_kit.py) | CC0 1.0 | `tom_grind.wav` | 22050 Hz | 0.45 s |
-| 72 | DRUMS | METAL RING | Drumx stem's industrial kit (tools/make_industrial_kit.py) | CC0 1.0 | `metal_ring.wav` | 22050 Hz | 0.50 s |
+| 72 | DRUMS | METAL RING | Drumx stem's industrial kit (tools/make_industrial_kit.py) | CC0 1.0 | `metal_ring.wav` | 22050 Hz | 0.40 s |
 | 73 | DRUMS | PERC CLANK | Drumx stem's industrial kit (tools/make_industrial_kit.py) | CC0 1.0 | `perc_clank.wav` | 22050 Hz | 0.16 s |
 | 74 | DRUMS | SQUELCH HIT | Drumx stem's industrial kit (tools/make_industrial_kit.py) | CC0 1.0 | `squelch_hit.wav` | 22050 Hz | 0.34 s |
 | 75 | FX | ZAP FM | Drumx stem's industrial kit (tools/make_industrial_kit.py) | CC0 1.0 | `zap_fm.wav` | 22050 Hz | 0.30 s |
