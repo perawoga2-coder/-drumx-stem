@@ -1,10 +1,16 @@
 {
  "roots": {
-  "stem": "stem"
+  "stem": "stem",
+  "ind": "ind"
  },
  "origin": {
   "stem": [
    "Drumx stem's own synthesized kit (tools/make_stem_kit.py)",
+   "CC0 1.0",
+   "Made from scratch by Maker Hip's script: no sample, preset or code of another firmware."
+  ],
+  "ind": [
+   "Drumx stem's industrial kit (tools/make_industrial_kit.py)",
    "CC0 1.0",
    "Made from scratch by Maker Hip's script: no sample, preset or code of another firmware."
   ]
@@ -309,6 +315,141 @@
    "file": "sweep.wav",
    "rate": 22050,
    "secs": 1.2,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "KICK WOBBLE",
+   "from": "ind",
+   "file": "kick_wobble.wav",
+   "rate": 22050,
+   "secs": 0.7,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "SNARE FM",
+   "from": "ind",
+   "file": "snare_fm.wav",
+   "rate": 22050,
+   "secs": 0.38,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "METAL RING",
+   "from": "ind",
+   "file": "metal_ring.wav",
+   "rate": 22050,
+   "secs": 0.5,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "HAT FLUTTER",
+   "from": "ind",
+   "file": "hat_flutter.wav",
+   "rate": 22050,
+   "secs": 0.16,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "TOM GRIND",
+   "from": "ind",
+   "file": "tom_grind.wav",
+   "rate": 22050,
+   "secs": 0.45,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "CLAP RAZOR",
+   "from": "ind",
+   "file": "clap_razor.wav",
+   "rate": 22050,
+   "secs": 0.32,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "KICK SLAM",
+   "from": "ind",
+   "file": "kick_slam.wav",
+   "rate": 22050,
+   "secs": 0.55,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "PSY THUMP",
+   "from": "ind",
+   "file": "psy_thump.wav",
+   "rate": 22050,
+   "secs": 0.3,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "RUMBLE TAIL",
+   "from": "ind",
+   "file": "rumble_tail.wav",
+   "rate": 22050,
+   "secs": 0.7,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "SNARE CRUSH",
+   "from": "ind",
+   "file": "snare_crush.wav",
+   "rate": 22050,
+   "secs": 0.3,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "HAT SWIRL",
+   "from": "ind",
+   "file": "hat_swirl.wav",
+   "rate": 22050,
+   "secs": 0.42,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "RIDE GLASS",
+   "from": "ind",
+   "file": "ride_glass.wav",
+   "rate": 22050,
+   "secs": 0.55,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "PERC CLANK",
+   "from": "ind",
+   "file": "perc_clank.wav",
+   "rate": 22050,
+   "secs": 0.16,
+   "drum": 1
+  },
+  {
+   "cat": "FX",
+   "name": "ZAP FM",
+   "from": "ind",
+   "file": "zap_fm.wav",
+   "rate": 22050,
+   "secs": 0.3,
+   "drum": 1
+  },
+  {
+   "cat": "DRUMS",
+   "name": "SQUELCH HIT",
+   "from": "ind",
+   "file": "squelch_hit.wav",
+   "rate": 22050,
+   "secs": 0.34,
    "drum": 1
   }
  ]

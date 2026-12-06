@@ -32,6 +32,12 @@ ORDER = ["PSY KICK", "PSY KICK 2", "PSY PUNCH", "DARK KICK", "KICK 909", "TECH K
          "GROWL BASS", "FM BASS", "SUB 808", "TECH BASS",
          "SPACE BELL", "STAB", "DRONE", "DARK PAD", "AIR PAD", "ZAP", "GLITCH", "SWEEP"]
 
+# the industrial kit (tools/make_industrial_kit.py) closes the list, after every older sound, so no older sound changes its
+# number (the tests, and the MY slots follow NSOUNDS); each keeps its own category, the PRESET page counts them by it
+INDUSTRIAL = ["KICK WOBBLE", "KICK SLAM", "PSY THUMP", "RUMBLE TAIL", "SNARE FM", "SNARE CRUSH", "CLAP RAZOR",
+              "HAT FLUTTER", "HAT SWIRL", "RIDE GLASS", "TOM GRIND", "METAL RING", "PERC CLANK", "SQUELCH HIT", "ZAP FM"]
+ORDER += INDUSTRIAL
+
 
 def parse_header(path):
     text = open(path).read()
@@ -73,7 +79,7 @@ def main(a):
     assert len(names) == len(set(names)), "a name twice"
     assert sorted(names) == sorted(ORDER), f"ORDER and the list differ: {set(names) ^ set(ORDER)}"
     final.sort(key=lambda x: ORDER.index(x[1]["name"]))
-    cats = [cat_of(x[1]) for x in final]
+    cats = [cat_of(x[1]) for x in final if x[1]["name"] not in INDUSTRIAL]
     assert cats == sorted(cats, key=CATS.index), "ORDER mixes the categories"
     lines = ["/* SPDX-License-Identifier: MPL-2.0",
              " * Copyright (C) 2026 Maker Hip */",

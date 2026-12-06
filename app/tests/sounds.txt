@@ -429,9 +429,115 @@ key w4 down 100
 wait 450
 key w4 up
 wait 350
+turn PRESET 1
+wait 30
+expect sound 61
+key w4 down 100
+wait 450
+key w4 up
+wait 350
+turn PRESET 1
+wait 30
+expect sound 62
+key w4 down 100
+wait 450
+key w4 up
+wait 350
+turn PRESET 1
+wait 30
+expect sound 63
+key w4 down 100
+wait 450
+key w4 up
+wait 350
+turn PRESET 1
+wait 30
+expect sound 64
+key w4 down 100
+wait 450
+key w4 up
+wait 350
+turn PRESET 1
+wait 30
+expect sound 65
+key w4 down 100
+wait 450
+key w4 up
+wait 350
+turn PRESET 1
+wait 30
+expect sound 66
+key w4 down 100
+wait 450
+key w4 up
+wait 350
+turn PRESET 1
+wait 30
+expect sound 67
+key w4 down 100
+wait 450
+key w4 up
+wait 350
+turn PRESET 1
+wait 30
+expect sound 68
+key w4 down 100
+wait 450
+key w4 up
+wait 350
+turn PRESET 1
+wait 30
+expect sound 69
+key w4 down 100
+wait 450
+key w4 up
+wait 350
+turn PRESET 1
+wait 30
+expect sound 70
+key w4 down 100
+wait 450
+key w4 up
+wait 350
+turn PRESET 1
+wait 30
+expect sound 71
+key w4 down 100
+wait 450
+key w4 up
+wait 350
+turn PRESET 1
+wait 30
+expect sound 72
+key w4 down 100
+wait 450
+key w4 up
+wait 350
+turn PRESET 1
+wait 30
+expect sound 73
+key w4 down 100
+wait 450
+key w4 up
+wait 350
+turn PRESET 1
+wait 30
+expect sound 74
+key w4 down 100
+wait 450
+key w4 up
+wait 350
+turn PRESET 1
+wait 30
+expect sound 75
+key w4 down 100
+wait 450
+key w4 up
+wait 350
 wavstop
 expect lim_clips 0
 shot last_sound.png
+# sounds 61-75 are the industrial kit (tools/make_industrial_kit.py), closing the list
 # --- the low end (the band under ~150 Hz, dBFS, as every sound is at the same loudness): a kick and a bass have it, a
 # hat, a cymbal and the small percussion have none (Drumx stem: its own list; the numbers are looked up by name)
 expect snd_lo1 >-34
@@ -456,3 +562,13 @@ expect snd_lo27 <-50
 expect snd_lo34 <-50
 expect snd_lo36 <-50
 expect snd_lo58 <-50
+# the industrial kit: the four kicks and the grind tom have low end; the clap, the hats and the ride have none
+expect snd_lo61 >-30
+expect snd_lo62 >-30
+expect snd_lo63 >-30
+expect snd_lo64 >-30
+expect snd_lo71 >-32
+expect snd_lo67 <-50
+expect snd_lo68 <-50
+expect snd_lo69 <-50
+expect snd_lo70 <-50
