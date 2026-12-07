@@ -1,0 +1,37 @@
+# Drumx stem in the host simulator: turning PRESET to another sound ends the tail of the one before (0.17: a long
+# sound, CRASH 909 (27), is hit; its tail does not go on after the turn; a hit with the new sound plays at once)
+#   app/build/host/drumx_host app/tests/soundcut.txt app/build/host
+master 4096
+wait 600
+turn ALGO 6
+wait 20
+expect track 7
+turn PRESET 27
+wait 30
+expect sound 27
+# the crash alone: its tail is heard well after the hit (a control for the test: it must be loud here)
+key w4 down 100
+wait 120
+key w4 up
+wait 100
+peakreset
+wait 200
+expect peak_db_min -40
+# a second crash, and the sound is turned to another one at once: the tail has to be gone almost at once
+key w4 down 100
+wait 120
+key w4 up
+wait 50
+turn PRESET -1
+wait 30
+expect sound 26
+wait 60
+peakreset
+wait 400
+expect peak_db_max -70
+# the new sound plays at once after the turn
+key w4 down 100
+wait 150
+key w4 up
+wait 20
+expect peak_db_min -40

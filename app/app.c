@@ -350,8 +350,11 @@ typedef struct {
     uint8_t su_on;                       /* crossing now */
     uint32_t age;
     uint8_t state, track, note, seq;
+    uint8_t cut;                         /* 0.17: its sound was turned away from: it fades fast (SND_CUT) */
 } voice_t;
 static voice_t voice[NVOICE];
+static volatile uint8_t snd_cut;         /* bit t: PRESET turned track t's sound: the audio interrupt fades what it is playing */
+#define SND_CUT 0.986f                   /* per sample at 44.1 kHz: to nothing (-66 dB) in ~12 ms, with no click */
 static uint32_t voice_age;
 static volatile uint32_t voices_on;      /* for the screen and the tests */
 
@@ -716,6 +719,7 @@ static void voice_start(uint32_t t, uint32_t note, uint32_t vel, uint32_t delay,
     v->track = (uint8_t)t;
     v->note = (uint8_t)note;
     v->seq = (uint8_t)seq;
+    v->cut = 0;
     v->state = V_HELD;
 }
 
@@ -1138,7 +1142,9 @@ static void voice_render(voice_t *v, float *out, uint32_t n, const env_t *e, flo
     for (; i < n; i++) {
         if (att < 1.0f)
             att += ainc;                     /* ATTACK (at 0: ~1 ms, no click on a sound that starts away from zero) */
-        if (v->state == V_REL)
+        if (v->cut)
+            env *= SND_CUT;
+        else if (v->state == V_REL)
             env *= (v->ed & ED_LOOP) && (v->s->flags & SF_DRUM) ? e->rhit : rcoef;
         else if (settle)
             env += (sus - env) * kd;
@@ -1230,6 +1236,13 @@ static void render_part(int32_t *lr, uint32_t n, float gain)
             if (voice[k].my && (my_kill >> (voice[k].my - 1u) & 1u))
                 voice[k].state = V_OFF;
         my_kill = 0;
+    }
+    if (snd_cut) {                           /* 0.17: a track's sound was turned: what it was playing fades out fast */
+        const uint32_t m = snd_cut;
+        snd_cut = 0;
+        for (k = 0; k < NVOICE; k++)
+            if (voice[k].state != V_OFF && (m >> voice[k].track & 1u))
+                voice[k].cut = 1;
     }
     while (r != evq_w) {                     /* the keys' notes since the last block */
         uint32_t e = evq[r], kind = e >> 24, tr = e & 0xFFu, note = (e >> 8) & 0x7Fu, vel = (e >> 16) & 0x7Fu;
@@ -2219,6 +2232,7 @@ static void sound_turn(int32_t e)
         return;
     }
     trk[t].sound = (uint8_t)to;
+    snd_cut = (uint8_t)(snd_cut | 1u << t);  /* (the sound that was playing does not ring on under the new one) */
     cat_text((uint32_t)to, a);               /* where the turn is now: the group and the place ("FX 2/5"), the sound */
     list_name((uint32_t)to, b);
     app_say(a[0] ? a : b, a[0] ? b : "");    /* (EMPTY has no group: its name, with no space before it) */
