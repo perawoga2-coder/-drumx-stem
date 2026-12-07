@@ -3275,7 +3275,7 @@ static void draw_header(void)
         }
         }
     } else {
-        int32_t x = cv_text(6, 0, &FONT_B, APP_NAME, C_ORANGE);
+        int32_t x = cv_text(6, 0, &FONT_B, APP_SHOW, RGB(255, 40, 40));
         char sl[16];
         slot_text(sl);
         if (ui.hat_mode)
@@ -4041,7 +4041,7 @@ void app_ui_init(void)
         plat_ble_enable(0);
     ui_sel_isr = ui.sel;
     ui.redraw = 1;
-    app_say("STACK", APP_VERSION);
+    app_say(APP_SHOW, APP_VERSION);
 }
 
 static void usb_host_frame(void)             /* 0.07: what the USB port says (a MOTHER's device), and a session's end */
